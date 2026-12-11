@@ -2,7 +2,7 @@
 type A = Record<string, string>;
 const S = new WeakMap<HTMLElement, A>();
 const sum = (a: A) => Object.values(a).reduce((s, v) => s + +v, 0);
-// Итог по ключу теста: zachem, lend, stat, kont, klas, lmif — по правилам, seo и dom — сумма баллов (9 в seo — нарушение в Вебмастере).
+// Итог по ключу теста: zachem, lend, stat, kont, klas, lmif, mag — по правилам, seo и dom — сумма баллов (9 в seo — нарушение в Вебмастере).
 const P: Record<string, (a: A) => string> = {
   zachem: (a) => a.act === 'cab' ? 'svc'
     : a.act === 'pay' || a.prod === 'many' ? 'shop'
@@ -18,6 +18,7 @@ const P: Record<string, (a: A) => string> = {
   klas: (a) => a.wait === 'now' ? 'ads' : a.svc !== 'ok' ? 'base' : a.blog === 'many' ? 'fix'
     : a.who === 'no' ? 'part' : a.ask === 'few' ? 'niche' : 'full',
   lmif: (a) => a.prod === 'many' ? 'shop' : a.page === 'low' ? 'fix' : a.chk === 'yes' || a.traf === 'seo' ? 'site' : a.prod === 'few' ? 'grow' : 'one',
+  mag: (a) => a.bud === 'no' ? 'plan' : a.fn !== 'std' || a.sku === 's3' ? 'code' : a.sku === 's2' ? 'grow' : 'tilda',
   seo: (a) => { const n = sum(a); return n >= 9 ? 'high' : n >= 5 ? 'mid' : 'low'; },
   dom: (a) => { const n = sum(a); return n >= 7 ? 'high' : n >= 3 ? 'mid' : 'low'; },
 };

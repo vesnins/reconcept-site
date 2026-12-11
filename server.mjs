@@ -52,6 +52,8 @@ const REDIRECTS = new Map([
   ['/blog/prodvizhenie-sajtov-tematicheskim-avtoritetom', '/blog/klasterizacia-kontenta-samyj-dejstvennyj-metod-seo'],
   ['/blog/kak-prodvinut-sajt-v-yandeks-i-google-tematicheskim-avtoritetom', '/blog/klasterizacia-kontenta-samyj-dejstvennyj-metod-seo'],
   ['/blog/21-dlya-kakoj-otrasli-ne-podkhodyat-lendingi', '/blog/10-mifov-o-lendingah-kotorym-ne-stoit-verit'],
+  ['/blog/obshie-cherty-horoshih-internet-magazinov', '/blog/citajte-esli-vy-delaete-internet-magazin-ctoby-zarabatyvat-den-gi'],
+  ['/blog/shest-problem-onlajn-torgovli', '/blog/citajte-esli-vy-delaete-internet-magazin-ctoby-zarabatyvat-den-gi'],
   ['/blog/31-prostaa-idea-kontenta-dla-koucej', '/blog/chto-takoe-kontent-marketing-ischerpyvayushee-rukovodstvo-po-kontent-marketingu'],
   ['/services/website-management', '/services'], ['/services2', '/services'], ['/sitemap-index.xml', '/sitemap.xml'], ['/sitemap-0.xml', '/sitemap.xml'],
   ...['/portfolio', '/azalia-illustrator', '/video', '/alias'].map((p) => [p, '/']),

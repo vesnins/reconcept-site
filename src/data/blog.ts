@@ -23,6 +23,7 @@ import { kontent } from './posts/kontent';
 import { domen } from './posts/domen';
 import { klaster } from './posts/klaster';
 import { mify } from './posts/mify';
+import { magazin } from './posts/magazin';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -70,6 +71,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Кластеризация контента в 2027: SEO-кластеры под заявки', d: 'Как собрать SEO-кластер вокруг страницы услуги: пример, 7 шагов, нейроответы Алисы и Google, ошибки, тест на 2 минуты, сроки и цены на кластер под ключ.' } },
   { slug: '10-mifov-o-lendingah-kotorym-ne-stoit-verit', svc: ['landing-page-development'], cta: [{ k: 'ai', at: 34, t: 'Не знаете, что поменять на своём лендинге в первую очередь? Онлайн-консультант подскажет за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес лендинга — Сергей Веснин бесплатно посмотрит его и назовёт 3 правки, которые дадут больше заявок. Контакты не собираем, рассылок нет.' }], title: '10 мифов о лендингах, которые съедают заявки: что говорят данные в 2027 году', card: '10 мифов о лендингах', date: '2020-11-26', upd: '2026-12-11', ill: 'mify', rel: ['seo-dlya-lendinga', 'skolko-stoit-sozdat-sajt'], body: mify, author: 'Сергей Веснин',
     seo: { t: '10 мифов о лендингах в 2027: что работает на самом деле', d: 'Первый экран, длина страницы, форма, отзывы, цвет кнопки и A/B-тесты: 10 мифов о лендингах и данные Unbounce, NN/g, CXL. Чек-лист, тест «нужен ли вам лендинг» и цены.' } },
+  { slug: 'citajte-esli-vy-delaete-internet-magazin-ctoby-zarabatyvat-den-gi', svc: ['e-commerce-website-development'], cta: [{ k: 'ai', at: 23, t: 'Не знаете, хватит ли Tilda для вашего каталога или нужен свой код? Онлайн-консультант сравнит варианты и посчитает цену за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Напишите, что продаёте и где сейчас, — Сергей Веснин бесплатно прикинет, окупится ли магазин и на чём его делать. Контакты не собираем, рассылок нет.' }], title: 'Как открыть интернет-магазин в 2027 году: руководство для будущего владельца', card: 'Как открыть интернет-магазин', date: '2020-02-22', upd: '2026-12-11', ill: 'magazin', rel: ['skolko-stoit-sozdat-sajt', 'rol-sajta-dla-kompanii-v-2021-godu'], body: magazin, author: 'Сергей Веснин',
+    seo: { t: 'Как открыть интернет-магазин в 2027: Tilda или свой код, цены', d: 'Как посчитать, окупится ли интернет-магазин, когда хватит Tilda, а когда нужен свой код, где теряются покупатели и чек-лист запуска. Цены от 120 000 ₽, тест на 2 минуты.' } },
 ];
 
 // CTA в посте (SEO2): одна фраза + кнопка. Не больше 2 на пост, разнесены по тексту, по смыслу (владелец, 11.12.2026). k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
