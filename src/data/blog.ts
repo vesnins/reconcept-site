@@ -10,6 +10,7 @@ import { haloOglasi } from './posts/halo-oglasi';
 import { aiNewsRewriter } from './posts/ai-news-rewriter';
 import { aiConsultant } from './posts/ai-consultant';
 import { skolkoLyudej } from './posts/skolko-lyudej';
+import { kakRaskrutit } from './posts/kak-raskrutit';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -28,6 +29,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Бот-парсер квартир в Белграде: кейс Halo Oglasi — Reconcept', d: 'Бот парсит сайт недвижимости и за 3–5 минут шлёт новые квартиры в Telegram: Cloudflare, сервер на Android-телефоне. Разработка ботов на заказ.' } },
   { slug: 'ai-news-rewriter', svc: ['development'], cta: [{ k: 'msg', at: -1, t: 'Хотите, чтобы ИИ готовил черновики для вашего блога или канала? Опишите задачу — Сергей Веснин предложит решение. Контакты не собираем, рассылок нет.' }], title: 'Я написал ИИ-парсер, который рерайтит новости и публикует их в моём блоге', card: 'ИИ-парсер новостей для vesnins.ru', date: '2025-10-21', ill: 'ai-news-rewriter', cover: 'ai-news-rewriter-in', rel: ['ai-consultant', 'halo-oglasi-bot'], body: aiNewsRewriter, author: 'Сергей Веснин',
     seo: { t: 'ИИ-парсер и рерайтер новостей для WordPress — Reconcept', d: 'ИИ-робот находит новости в RSS, пишет заметки в стиле автора и кладёт черновики в WordPress. Gemini из России, cron, Telegram. Разработка на заказ.' } },
+  { slug: 'kak-raskrutit-sajt-esli-vy-sdelali-ego-v-2022-m', svc: ['business-website-development'], cta: [{ k: 'ai', at: 15, t: 'Не знаете, какие страницы нужны вашему сайту? Онлайн-консультант ответит сразу. Контакты не просим.' }, { k: 'msg', at: 28, t: 'Сайт не растёт в поиске? Пришлите адрес — Сергей Веснин посмотрит и предложит, с чего начать. Мы не собираем контакты, у нас нет рассылок.' }, { k: 'kp', at: -1, t: 'Узнайте цену сайта, в котором SEO заложено с первого дня, за 2 минуты. Контакты не просим, это анонимно.' }], title: 'Как раскрутить сайт в 2027-м', card: 'Как раскрутить сайт в 2027-м', date: '2022-07-11', upd: '2026-12-11', ill: 'promo', rel: ['65-skolko-lyudej-nuzhno-chtoby-sdelat-sajt', 'ai-consultant'], body: kakRaskrutit, author: 'Сергей Веснин',
+    seo: { t: 'Как раскрутить сайт в 2027 году в Яндексе и Google', d: 'Пошаговый план продвижения нового сайта в 2027 году: техника, страницы под запросы, контент, реклама, упоминания бренда и ответы нейросетей. Сроки и цены.' } },
   { slug: '65-skolko-lyudej-nuzhno-chtoby-sdelat-sajt', svc: ['business-website-development'], cta: [{ k: 'ai', at: 14 }, { k: 'msg', at: 21 }, { k: 'kp', at: -1 }], title: 'Сколько людей нужно, чтобы сделать сайт в 2027 году', card: 'Сколько людей делают сайт', date: '2016-07-14', upd: '2026-12-11', ill: 'team', rel: ['ai-consultant', 'menteora'], body: skolkoLyudej, author: 'Сергей Веснин',
     seo: { t: 'Сколько людей нужно, чтобы сделать сайт в 2027 году', d: 'Кто делает сайт: маркетолог, SEO, дизайнер, разработчики. Сколько человек нужно для лендинга, корпоративного сайта и магазина, сроки и цены.' } },
 ];
