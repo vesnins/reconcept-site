@@ -42,9 +42,10 @@ const SECURITY = {
   'Cross-Origin-Opener-Policy': 'same-origin',
 };
 
-// 301 со старых адресов Tilda (K11)
+// 301 со старых адресов Tilda (K11) и склейка дублей блога (SEO2)
 const REDIRECTS = new Map([
   ['/services/naming', '/services/brand-identity-design'],
+  ['/blog/kak-v-2025-m-sdelat-prodayushij-lending-kotoryj-horosh-v-seo', '/blog/seo-dlya-lendinga'],
   ['/services/website-management', '/services'], ['/services2', '/services'], ['/sitemap-index.xml', '/sitemap.xml'], ['/sitemap-0.xml', '/sitemap.xml'],
   ...['/portfolio', '/azalia-illustrator', '/video', '/alias'].map((p) => [p, '/']),
   ...['website-development-elastur', 'website-development-sport-innovaciya', 'online-platform-development-etiming', 'website-design-development-enli', 'website-development-prinnnt', 'landing-page-development-shomburg', 'landing-page-development-qruto', 'landing-page-development-agava', 'e-commerce-website-development-artur-valiahmetov'].map((s) => [`/portfolio/${s}`, '/']),
