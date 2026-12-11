@@ -1,6 +1,7 @@
 // Блог: пост в окне поверх ленты с настоящим URL /blog/slug; закрытие возвращает на то же место ленты.
 // Автоскролл: подхват инерции брошенного скролла и ровное движение 20 px/с (замер с референса).
 import { fitAll } from './blog-ill';
+import './wq';
 const ov = document.getElementById('ov')!;
 const sc = document.getElementById('ov-sc')!;
 const feedTitle = ov.dataset.title!;

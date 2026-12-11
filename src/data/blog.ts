@@ -1,6 +1,6 @@
 // Блог (R60, К13). Порядок = по дате, новые первыми; от него зависят стрелки ←/→.
 // rel — «Раз вы уже здесь»: связанные посты вручную, по смыслу. ill — ключ иллюстрации из blog-ill.ts.
-// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью.
+// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts).
 // svc — slug услуг (/services/<slug>), на страницах которых выводится пост; cta — призывы в посте (CTA ниже); pin — показывать в подвале и на главной (B8).
 // card — заголовок превью (иначе title); cover — иллюстрация внутри поста (иначе ill); seo — title/description страницы; author — подпись в мете (иначе Reconcept).
 import { menteora } from './posts/menteora';
@@ -15,7 +15,8 @@ import { smeta } from './posts/smeta';
 import { skolkoStoit } from './posts/skolko-stoit';
 import { obsluzhivanie } from './posts/obsluzhivanie';
 import { sajtServis } from './posts/sajt-servis';
-export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string };
+import { zachemSajt } from './posts/zachem-sajt';
+export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
 export const BLOG = { title: 'Блог ReConcept — разработка и веб-продвижение', description: 'Блог Reconcept: как мы разрабатываем Telegram-ботов, мобильные приложения и автоматизацию — реальные проекты, решения и ошибки.', category: 'Кодинг', tg: 'https://t.me/reconcept', tgHandle: '@reconcept' };
@@ -45,6 +46,9 @@ export const POSTS: Post[] = [
     seo: { t: 'Обслуживание сайта в 2027 году: как не потерять домен и сайт', d: 'Почему сайты отключают: домен и Госуслуги, хостинг, Tilda, SSL на 200 дней, взломы, сбои хостеров. Что входит в обслуживание сайта, чек-лист на 15 минут и цена.' } },
   { slug: 'chto-takoe-sajt-servis', svc: ['custom-software'], cta: [{ k: 'ai', at: 11, t: 'Не знаете, хватит ли вам личного кабинета или нужна CRM? Онлайн-консультант посчитает, сколько стоит каждый вариант. Контакты не просим.' }, { k: 'msg', at: 16, t: 'Не уверены, что выбрать: бот, конструктор или свой сервис? Опишите задачу — Сергей Веснин скажет, что дешевле и надёжнее. Контакты не собираем, рассылок нет.' }, { k: 'msg', at: -1, t: 'Есть идея сервиса или процесс, который тонет в Excel и почте? Опишите его — Сергей Веснин скажет, что автоматизировать первым и сколько это стоит. Контакты не собираем, рассылок нет.' }], title: 'Сайт-сервис: что это, примеры и сколько стоит разработка в 2027 году', card: 'Что такое сайт-сервис', date: '2017-05-05', upd: '2026-12-11', ill: 'sajt-servis', rel: ['ai-consultant', '51-obsluzhivanie-sajta-kak-ne-poteryat-sajt'], body: sajtServis, author: 'Сергей Веснин',
     seo: { t: 'Сайт-сервис: что это, примеры и цена разработки в 2027 году', d: 'Чем сайт-сервис отличается от обычного сайта, примеры сервисов, когда хватит бота или конструктора, этапы разработки, сроки и цены. Разработка на заказ.' } },
+  { slug: 'rol-sajta-dla-kompanii-v-2021-godu', svc: ['business-website-development'], cta: [{ k: 'msg', at: 14, t: 'Не уверены, нужен ли вам сайт или хватит соцсетей? Опишите, откуда приходят клиенты, — Сергей Веснин ответит честно. Контакты не собираем, рассылок нет.' }, { k: 'kp', at: 30, t: 'Узнайте цену своего сайта по строкам за 2 минуты. Контакты не просим, это анонимно.' }], title: 'Зачем компании сайт в 2027 году — и когда он не нужен', card: 'Зачем компании сайт', date: '2021-04-19', upd: '2026-12-11', ill: 'zachem-sajt', rel: ['skolko-stoit-sozdat-sajt', 'chto-takoe-sajt-servis'], body: zachemSajt, author: 'Сергей Веснин',
+    seo: { t: 'Зачем компании сайт в 2027 году и когда он не нужен', d: 'Зачем бизнесу сайт, если есть соцсети и маркетплейсы, когда без него можно обойтись и какой сайт выбрать. Тест на минуту: тип сайта, цена и срок.' } },
+
 ];
 
 // CTA в посте (SEO2): одна фраза + кнопка. k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.

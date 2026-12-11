@@ -1,0 +1,25 @@
+---
+// Тест внутри поста (блок { quiz }). Вопросы в HTML (видны поисковикам), переключение — scripts/wq.ts (делегирование: работает и в окне поста).
+import { WQ } from '../data/wq';
+interface Props { k: string }
+const { k } = Astro.props, d = WQ[k];
+const A = '<i class="bl-arw" aria-hidden="true"></i>';
+---
+{d && <section class="wq" data-wq={k}>
+  <p class="wq__n" aria-live="polite">Вопрос <b>1</b> из {d.q.length}</p>
+  {d.q.map(([id, t, h, o], i) => <fieldset class="wq__q" data-q={id} hidden={i > 0}>
+    <legend class="wq__t">{t}</legend>
+    {h && <p class="wq__h">{h}</p>}
+    <div class="wq__o">{o.map(([v, l]) => <button type="button" class="wq__opt" data-v={v}>{l}</button>)}</div>
+    {i > 0 && <button type="button" class="wq__back">← Назад</button>}
+  </fieldset>)}
+  {Object.entries(d.r).map(([id, r]) => <div class="wq__r" data-r={id} hidden>
+    <p class="wq__t">{r.t}</p>
+    <p class="wq__p">{r.p}</p>
+    {r.price && <dl class="wq__m"><div><dt>Цена</dt><dd>{r.price}</dd></div><div><dt>Срок</dt><dd>{r.time}</dd></div></dl>}
+    <div class="ct__b">
+      <a class="ct__btn" href={r.href} data-goal="blog_quiz_cta" data-chat-open={r.chat ? '' : undefined}>{r.b}<Fragment set:html={A} /></a>
+      <button type="button" class="wq__back wq__re">Пройти заново</button>
+    </div>
+  </div>)}
+</section>}

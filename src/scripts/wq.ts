@@ -1,0 +1,33 @@
+// Тест в посте (components/Wq.astro): один вопрос на экране, итог по ответам. Делегирование кликов — пост подменяется без перезагрузки.
+type A = Record<string, string>;
+const S = new WeakMap<HTMLElement, A>();
+const pick = (a: A) => a.act === 'cab' ? 'svc'
+  : a.act === 'pay' || a.prod === 'many' ? 'shop'
+  : a.team === 's1' && a.chk === 'no' && !['ads', 'b2b'].includes(a.src) && a.prod !== 'cplx' ? 'none'
+  : a.prod === 'one' && a.chk === 'no' && a.src !== 'b2b' ? 'landing' : 'corp';
+
+function show(w: HTMLElement, i: number) {
+  const qs = [...w.querySelectorAll<HTMLElement>('.wq__q')], n = w.querySelector<HTMLElement>('.wq__n')!;
+  w.querySelectorAll<HTMLElement>('.wq__r').forEach((r) => (r.hidden = true));
+  qs.forEach((q, j) => (q.hidden = j !== i));
+  n.hidden = i >= qs.length;
+  if (i < qs.length) { n.querySelector('b')!.textContent = String(i + 1); qs[i].querySelector<HTMLElement>('.wq__opt')?.focus({ preventScroll: true }); return; }
+  const r = w.querySelector<HTMLElement>(`[data-r="${pick(S.get(w)!)}"]`)!;
+  r.hidden = false;
+  window.goal?.('blog_quiz_done');
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target as HTMLElement, w = t.closest<HTMLElement>('[data-wq]');
+  if (!w) return;
+  const qs = [...w.querySelectorAll<HTMLElement>('.wq__q')];
+  const opt = t.closest<HTMLElement>('.wq__opt');
+  if (opt) {
+    const q = opt.closest<HTMLElement>('.wq__q')!, a = S.get(w) ?? {};
+    if (!S.has(w)) { S.set(w, a); window.goal?.('blog_quiz_start'); }
+    a[q.dataset.q!] = opt.dataset.v!;
+    q.querySelectorAll('.wq__opt').forEach((b) => b.classList.toggle('is-on', b === opt));
+    show(w, qs.indexOf(q) + 1);
+  } else if (t.closest('.wq__re')) { S.set(w, {}); w.querySelectorAll('.is-on').forEach((b) => b.classList.remove('is-on')); show(w, 0); }
+  else if (t.closest('.wq__back')) show(w, Math.max(0, qs.findIndex((q) => !q.hidden) - 1));
+});

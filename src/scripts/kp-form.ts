@@ -117,5 +117,9 @@ async function send() {
     msg.textContent = e === 429 ? 'Слишком много запросов. Попробуйте через час или напишите нам.' : 'Не получилось. Попробуйте ещё раз или напишите нам.';
   }
 }
-render();
+// Готовые ответы из ссылки (тест в блоге): /kp/new?svc=site&type=corp — анкета начинается со следующего вопроса
+const qp = new URLSearchParams(location.search);
+for (const k of ['svc', 'type']) { const v = qp.get(k); if (v && L[k]?.some(([x]) => x === v)) A[k] = v; }
+if (A.svc === 'soft') soft();
+else { idx = Math.max(0, queue().findIndex((s) => A[s.id] === undefined)); render(); }
 export {};

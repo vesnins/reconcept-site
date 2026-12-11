@@ -2,6 +2,7 @@
 // Пост внутри окна (#post). На клиенте подменяется целиком из HTML страницы /blog/slug.
 import { AUTHOR, BLOG, POSTS, authorUrl, bySlug, ruDate, type Post } from '../data/blog';
 import Cta from './Cta.astro';
+import Wq from './Wq.astro';
 import { ill } from '../data/blog-ill';
 import BlogCard from './BlogCard.astro';
 interface Props { post: Post }
@@ -26,6 +27,7 @@ const after = (i: number) => ctas.filter((c) => c.at === i);
       : 'ul' in b ? <ul>{b.ul.map((t) => <li set:html={t} />)}</ul>
       : 'ol' in b ? <ol>{b.ol.map((t) => <li set:html={t} />)}</ol>
       : 'tbl' in b ? <div class="bp__tbl"><table><thead><tr>{b.tbl[0].map((t) => <th>{t}</th>)}</tr></thead><tbody>{b.tbl.slice(1).map((r) => <tr>{r.map((t) => <td>{t}</td>)}</tr>)}</tbody></table></div>
+      : 'quiz' in b ? <Wq k={b.quiz} />
       : 'fig' in b ? <figure><div class="bl-ill io" set:html={ill(b.fig)} />{b.cap && <figcaption>{b.cap}</figcaption>}</figure>
       : <p set:html={b.p} />}{after(i).map((c) => <Cta c={c} />)}</Fragment>)}
     {after(-1).map((c) => <Cta c={c} />)}
