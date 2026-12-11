@@ -13,6 +13,7 @@ import { skolkoLyudej } from './posts/skolko-lyudej';
 import { kakRaskrutit } from './posts/kak-raskrutit';
 import { smeta } from './posts/smeta';
 import { skolkoStoit } from './posts/skolko-stoit';
+import { obsluzhivanie } from './posts/obsluzhivanie';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -39,6 +40,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Смета на разработку корпоративного сайта в 2027 году: пример', d: 'Реальная смета корпоративного сайта по строкам: этапы, часы, цены на Tilda и своём коде. Что можно вычеркнуть, чего нет в смете и как её проверить.' } },
   { slug: 'skolko-stoit-sozdat-sajt', svc: ['business-website-development'], cta: [{ k: 'ai', at: 12, t: 'Не знаете, что выбрать: Tilda или свой код? Онлайн-консультант сравнит варианты под вашу задачу. Контакты не просим.' }, { k: 'msg', at: 21, t: 'Вам назвали цену сайта, и вы сомневаетесь? Пришлите предложение — Сергей Веснин скажет, чего в нём не хватает. Контакты не собираем, рассылок нет.' }, { k: 'kp', at: -1, t: 'Узнайте цену своего сайта за 2 минуты: лендинга, корпоративного сайта или магазина. Контакты не просим, это анонимно.' }], title: 'Сколько стоит создать сайт в 2027 году', card: 'Сколько стоит создать сайт', date: '2023-05-15', upd: '2026-12-11', ill: 'skolko-stoit', rel: ['42-smeta-na-razrabotku-korporativnogo-sajta', '65-skolko-lyudej-nuzhno-chtoby-sdelat-sajt'], body: skolkoStoit, author: 'Сергей Веснин',
     seo: { t: 'Сколько стоит создать сайт в 2027 году: цены на лендинг, сайт и магазин', d: 'Цены на сайты в 2027 году: лендинг от 90 000 ₽, корпоративный сайт и магазин от 120 000 ₽. Tilda или свой код, студия или фрилансер, расходы в месяц после запуска.' } },
+  { slug: '51-obsluzhivanie-sajta-kak-ne-poteryat-sajt', svc: ['business-website-development'], cta: [{ k: 'msg', at: 10, t: 'Не знаете, на кого оформлен ваш домен и когда его продлевать? Пришлите адрес сайта — Сергей Веснин проверит домен, сертификат и резервные копии. Контакты не собираем, рассылок нет.' }, { k: 'ai', at: 27, t: 'Не знаете, что выгоднее: обслуживать старый сайт или сделать новый? Онлайн-консультант ответит сразу. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Хотите, чтобы за сайтом следили и вы узнавали о проблемах раньше клиентов? Пришлите адрес — Сергей Веснин скажет, что нужно вашему сайту. Контакты не собираем, рассылок нет.' }], title: 'Обслуживание сайта в 2027 году: как не потерять сайт', card: 'Обслуживание сайта', date: '2016-02-05', upd: '2026-12-11', ill: 'obsluzhivanie', rel: ['skolko-stoit-sozdat-sajt', 'kak-raskrutit-sajt-esli-vy-sdelali-ego-v-2022-m'], body: obsluzhivanie, author: 'Сергей Веснин',
+    seo: { t: 'Обслуживание сайта в 2027 году: как не потерять домен и сайт', d: 'Почему сайты отключают: домен и Госуслуги, хостинг, Tilda, SSL на 200 дней, взломы, сбои хостеров. Что входит в обслуживание сайта, чек-лист на 15 минут и цена.' } },
 ];
 
 // CTA в посте (SEO2): одна фраза + кнопка. k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
