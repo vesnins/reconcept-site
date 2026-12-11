@@ -1,6 +1,6 @@
 // Блог (R60, К13). Порядок = по дате, новые первыми; от него зависят стрелки ←/→.
 // rel — «Раз вы уже здесь»: связанные посты вручную, по смыслу. ill — ключ иллюстрации из blog-ill.ts.
-// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas).
+// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif).
 // svc — slug услуг (/services/<slug>), на страницах которых выводится пост; cta — призывы в посте (CTA ниже); pin — показывать в подвале и на главной (B8).
 // card — заголовок превью (иначе title); cover — иллюстрация внутри поста (иначе ill); seo — title/description страницы; author — подпись в мете (иначе Reconcept).
 import { menteora } from './posts/menteora';
@@ -22,6 +22,7 @@ import { statejnoe } from './posts/statejnoe';
 import { kontent } from './posts/kontent';
 import { domen } from './posts/domen';
 import { klaster } from './posts/klaster';
+import { mify } from './posts/mify';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -67,6 +68,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Как защитить домен от кражи в 2027 году: 10 правил', d: 'Как крадут домены: взлом почты, поддельные документы, домен на подрядчике. 10 правил защиты, Госуслуги для .ru и .рф, тест на 2 минуты и план, если домен угнали.' } },
   { slug: 'klasterizacia-kontenta-samyj-dejstvennyj-metod-seo', svc: ['business-website-development'], cta: [{ k: 'ai', at: 14, t: 'Не знаете, какую страницу сайта сделать главной в кластере? Онлайн-консультант подскажет за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно предложит план первого кластера: какую страницу продвигать и какие 5 статей написать первыми. Контакты не собираем, рассылок нет.' }], title: 'Кластеризация контента в 2027 году: как статьи поднимают страницу услуги и приводят заявки', card: 'Кластеризация контента', date: '2022-01-27', upd: '2026-12-11', ill: 'klaster', rel: ['statejnoe-prodvizenie-sajtov-voz-mem-vas-sajt-na-seo-prodvizenie', 'chto-takoe-kontent-marketing-ischerpyvayushee-rukovodstvo-po-kontent-marketingu'], body: klaster, author: 'Сергей Веснин',
     seo: { t: 'Кластеризация контента в 2027: SEO-кластеры под заявки', d: 'Как собрать SEO-кластер вокруг страницы услуги: пример, 7 шагов, нейроответы Алисы и Google, ошибки, тест на 2 минуты, сроки и цены на кластер под ключ.' } },
+  { slug: '10-mifov-o-lendingah-kotorym-ne-stoit-verit', svc: ['landing-page-development'], cta: [{ k: 'ai', at: 34, t: 'Не знаете, что поменять на своём лендинге в первую очередь? Онлайн-консультант подскажет за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес лендинга — Сергей Веснин бесплатно посмотрит его и назовёт 3 правки, которые дадут больше заявок. Контакты не собираем, рассылок нет.' }], title: '10 мифов о лендингах, которые съедают заявки: что говорят данные в 2027 году', card: '10 мифов о лендингах', date: '2020-11-26', upd: '2026-12-11', ill: 'mify', rel: ['seo-dlya-lendinga', 'skolko-stoit-sozdat-sajt'], body: mify, author: 'Сергей Веснин',
+    seo: { t: '10 мифов о лендингах в 2027: что работает на самом деле', d: 'Первый экран, длина страницы, форма, отзывы, цвет кнопки и A/B-тесты: 10 мифов о лендингах и данные Unbounce, NN/g, CXL. Чек-лист, тест «нужен ли вам лендинг» и цены.' } },
 ];
 
 // CTA в посте (SEO2): одна фраза + кнопка. Не больше 2 на пост, разнесены по тексту, по смыслу (владелец, 11.12.2026). k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
