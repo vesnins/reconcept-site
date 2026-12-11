@@ -1,6 +1,6 @@
 // Блог (R60, К13). Порядок = по дате, новые первыми; от него зависят стрелки ←/→.
 // rel — «Раз вы уже здесь»: связанные посты вручную, по смыслу. ill — ключ иллюстрации из blog-ill.ts.
-// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif).
+// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif, mag, mnl).
 // svc — slug услуг (/services/<slug>), на страницах которых выводится пост; cta — призывы в посте (CTA ниже); pin — показывать в подвале и на главной (B8).
 // card — заголовок превью (иначе title); cover — иллюстрация внутри поста (иначе ill); seo — title/description страницы; author — подпись в мете (иначе Reconcept).
 import { menteora } from './posts/menteora';
@@ -24,6 +24,7 @@ import { domen } from './posts/domen';
 import { klaster } from './posts/klaster';
 import { mify } from './posts/mify';
 import { magazin } from './posts/magazin';
+import { mnogoLendingov } from './posts/mnogo-lendingov';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -73,6 +74,8 @@ export const POSTS: Post[] = [
     seo: { t: '10 мифов о лендингах в 2027: что работает на самом деле', d: 'Первый экран, длина страницы, форма, отзывы, цвет кнопки и A/B-тесты: 10 мифов о лендингах и данные Unbounce, NN/g, CXL. Чек-лист, тест «нужен ли вам лендинг» и цены.' } },
   { slug: 'citajte-esli-vy-delaete-internet-magazin-ctoby-zarabatyvat-den-gi', svc: ['e-commerce-website-development'], cta: [{ k: 'ai', at: 23, t: 'Не знаете, хватит ли Tilda для вашего каталога или нужен свой код? Онлайн-консультант сравнит варианты и посчитает цену за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Напишите, что продаёте и где сейчас, — Сергей Веснин бесплатно прикинет, окупится ли магазин и на чём его делать. Контакты не собираем, рассылок нет.' }], title: 'Как открыть интернет-магазин в 2027 году: руководство для будущего владельца', card: 'Как открыть интернет-магазин', date: '2020-02-22', upd: '2026-12-11', ill: 'magazin', rel: ['skolko-stoit-sozdat-sajt', 'rol-sajta-dla-kompanii-v-2021-godu'], body: magazin, author: 'Сергей Веснин',
     seo: { t: 'Как открыть интернет-магазин в 2027: Tilda или свой код, цены', d: 'Как посчитать, окупится ли интернет-магазин, когда хватит Tilda, а когда нужен свой код, где теряются покупатели и чек-лист запуска. Цены от 120 000 ₽, тест на 2 минуты.' } },
+  { slug: 'zachem-vam-mnogo-lendingov', svc: ['landing-page-development'], cta: [{ k: 'ai', at: 13, t: 'Не знаете, под какие услуги делать отдельные лендинги? Онлайн-консультант подскажет за минуту. Контакты не просим.' }, { k: 'msg', at: 21, t: 'Пришлите адрес своего лендинга или сайта — Сергей Веснин бесплатно скажет, сколько страниц вам нужно и какие сделать первыми. Контакты не собираем, рассылок нет.' }], title: 'Зачем бизнесу много лендингов: сколько посадочных страниц нужно в 2027 году', card: 'Зачем вам много лендингов', date: '2026-12-11', ill: 'mnogo-lendingov', rel: ['10-mifov-o-lendingah-kotorym-ne-stoit-verit', 'seo-dlya-lendinga'], body: mnogoLendingov, author: 'Сергей Веснин',
+    seo: { t: 'Сколько лендингов нужно бизнесу в 2027: данные, формула, цены', d: 'Почему один лендинг на все услуги теряет заявки, что говорят данные HubSpot и Unbounce, сколько страниц нужно вам и как сделать 10 лендингов дешевле. Цены от 90 000 ₽, тест.' } },
 ];
 
 // CTA в посте (SEO2): одна фраза + кнопка. Не больше 2 на пост, разнесены по тексту, по смыслу (владелец, 11.12.2026). k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
