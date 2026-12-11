@@ -1,6 +1,6 @@
 ---
 // Лента блога + окно поста. /blog — окно закрыто; /blog/slug — та же лента, окно открыто с постом.
-// Сетка (макет 1116): ряд А [Ш 591][100][У 325], ряд Б [100][У 325][100][Ш 591]; высота 475; CTA — в узких ячейках 5, 13, 21…
+// Сетка (макет 1116): ряд А [Ш 591][100][У 325], ряд Б [100][У 325][100][Ш 591]; высота 475; CTA — каждая 12-я ячейка, узкая: 13, 25, 37… (шаг кратен 4 — CTA всегда в узкой ячейке)
 import Base from '../layouts/Base.astro';
 import BlogCard from './BlogCard.astro';
 import BlogPost from './BlogPost.astro';
@@ -12,7 +12,7 @@ interface Props { post?: Post }
 const { post } = Astro.props;
 
 const items: (Post | 'cta')[] = [...POSTS];
-for (let i = 5; i <= items.length; i += 8) items.splice(i, 0, 'cta');
+for (let i = 13; i <= items.length; i += 12) items.splice(i, 0, 'cta');
 const rows: (Post | 'cta')[][] = [];
 for (let i = 0; i < items.length; i += 2) rows.push(items.slice(i, i + 2));
 const size = (r: number, c: number) => ((r % 2) ^ c ? 'n' : 'w') as 'w' | 'n';
