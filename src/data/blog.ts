@@ -1,6 +1,6 @@
 // Блог (R60, К13). Порядок = по дате, новые первыми; от него зависят стрелки ←/→.
 // rel — «Раз вы уже здесь»: связанные посты вручную, по смыслу. ill — ключ иллюстрации из blog-ill.ts.
-// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat).
+// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont).
 // svc — slug услуг (/services/<slug>), на страницах которых выводится пост; cta — призывы в посте (CTA ниже); pin — показывать в подвале и на главной (B8).
 // card — заголовок превью (иначе title); cover — иллюстрация внутри поста (иначе ill); seo — title/description страницы; author — подпись в мете (иначе Reconcept).
 import { menteora } from './posts/menteora';
@@ -19,6 +19,7 @@ import { zachemSajt } from './posts/zachem-sajt';
 import { chernoeSeo } from './posts/chernoe-seo';
 import { seoLending } from './posts/seo-lending';
 import { statejnoe } from './posts/statejnoe';
+import { kontent } from './posts/kontent';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -58,6 +59,8 @@ export const POSTS: Post[] = [
     seo: { t: 'SEO для лендинга в 2027: как продвинуть одностраничный сайт', d: 'Может ли лендинг выйти в ТОП Яндекса и Google, как проверить за 5 минут, схема «лендинг + SEO-страницы», требования 2027 года, цены и тест на 2 минуты.' } },
   { slug: 'statejnoe-prodvizenie-sajtov-voz-mem-vas-sajt-na-seo-prodvizenie', svc: ['business-website-development'], cta: [{ k: 'ai', at: 8, t: 'Есть вопрос о продвижении вашего сайта? Онлайн-консультант ответит сразу. Контакты не просим.' }, { k: 'msg', at: 27, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно проверит его и предложит первые темы статей, которые ближе всего к заявкам. Контакты не собираем, рассылок нет.' }], title: 'Статейное продвижение сайта в 2027 году: как статьи приводят клиентов, а не только трафик', card: 'Статейное продвижение', date: '2020-10-19', upd: '2026-12-11', ill: 'statejnoe', rel: ['chto-takoe-chyornoe-i-beloe-seo', 'kak-raskrutit-sajt-esli-vy-sdelali-ego-v-2022-m'], body: statejnoe, author: 'Сергей Веснин',
     seo: { t: 'Статейное продвижение сайта в 2027 году: план, сроки, цены', d: 'Какие статьи приводят заявки, а не только трафик, что изменили нейроответы Яндекса и Google, план работ, сроки и цены. Тест: подойдут ли статьи вашему бизнесу.' } },
+  { slug: 'chto-takoe-kontent-marketing-ischerpyvayushee-rukovodstvo-po-kontent-marketingu', svc: ['business-website-development'], cta: [{ k: 'ai', at: 13, t: 'Не знаете, с какого контента начать именно вам? Онлайн-консультант подскажет за минуту. Контакты не просим.' }, { k: 'msg', at: 27, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно посмотрит, что уже есть, и предложит первые 5 тем, ближайших к заявкам. Контакты не собираем, рассылок нет.' }], title: 'Контент-маркетинг в 2027 году: что это и как он приводит клиентов', card: 'Контент-маркетинг', date: '2022-02-09', upd: '2026-12-11', ill: 'kontent', rel: ['statejnoe-prodvizenie-sajtov-voz-mem-vas-sajt-na-seo-prodvizenie', 'kak-raskrutit-sajt-esli-vy-sdelali-ego-v-2022-m'], body: kontent, author: 'Сергей Веснин',
+    seo: { t: 'Контент-маркетинг в 2027 году: что это, стратегия, цены', d: 'Что такое контент-маркетинг простыми словами, что изменили нейросети, какой контент нужен на каждом шаге клиента, стратегия в 7 шагов и цены. Тест на 2 минуты.' } },
 ];
 
 // CTA в посте (SEO2): одна фраза + кнопка. Не больше 2 на пост, разнесены по тексту, по смыслу (владелец, 11.12.2026). k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
