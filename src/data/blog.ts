@@ -11,6 +11,7 @@ import { aiNewsRewriter } from './posts/ai-news-rewriter';
 import { aiConsultant } from './posts/ai-consultant';
 import { skolkoLyudej } from './posts/skolko-lyudej';
 import { kakRaskrutit } from './posts/kak-raskrutit';
+import { smeta } from './posts/smeta';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -33,6 +34,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Как раскрутить сайт в 2027 году в Яндексе и Google', d: 'Пошаговый план продвижения нового сайта в 2027 году: техника, страницы под запросы, контент, реклама, упоминания бренда и ответы нейросетей. Сроки и цены.' } },
   { slug: '65-skolko-lyudej-nuzhno-chtoby-sdelat-sajt', svc: ['business-website-development'], cta: [{ k: 'ai', at: 14 }, { k: 'msg', at: 21 }, { k: 'kp', at: -1 }], title: 'Сколько людей нужно, чтобы сделать сайт в 2027 году', card: 'Сколько людей делают сайт', date: '2016-07-14', upd: '2026-12-11', ill: 'team', rel: ['ai-consultant', 'menteora'], body: skolkoLyudej, author: 'Сергей Веснин',
     seo: { t: 'Сколько людей нужно, чтобы сделать сайт в 2027 году', d: 'Кто делает сайт: маркетолог, SEO, дизайнер, разработчики. Сколько человек нужно для лендинга, корпоративного сайта и магазина, сроки и цены.' } },
+  { slug: '42-smeta-na-razrabotku-korporativnogo-sajta', svc: ['business-website-development'], cta: [{ k: 'ai', at: 18, t: 'Не уверены, какие функции нужны вашему сайту? Онлайн-консультант посчитает, сколько стоит каждая. Контакты не просим.' }, { k: 'msg', at: 23, t: 'Получили смету от другой студии и не понимаете, за что платите? Пришлите её — Сергей Веснин разберёт по строкам. Контакты не собираем, рассылок нет.' }, { k: 'kp', at: -1, t: 'Получите смету на свой сайт по строкам, как в этой статье, за 2 минуты. Контакты не просим, это анонимно.' }], title: 'Смета на корпоративный сайт в 2027 году', card: 'Смета на корпоративный сайт', date: '2015-11-27', upd: '2026-12-11', ill: 'smeta', rel: ['65-skolko-lyudej-nuzhno-chtoby-sdelat-sajt', 'kak-raskrutit-sajt-esli-vy-sdelali-ego-v-2022-m'], body: smeta, author: 'Сергей Веснин',
+    seo: { t: 'Смета на разработку корпоративного сайта в 2027 году: пример', d: 'Реальная смета корпоративного сайта по строкам: этапы, часы, цены на Tilda и своём коде. Что можно вычеркнуть, чего нет в смете и как её проверить.' } },
 ];
 
 // CTA в посте (SEO2): одна фраза + кнопка. k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
