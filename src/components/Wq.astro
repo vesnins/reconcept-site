@@ -1,9 +1,11 @@
 ---
 // Тест внутри поста (блок { quiz }). Вопросы в HTML (видны поисковикам), переключение — scripts/wq.ts (делегирование: работает и в окне поста).
 import { WQ } from '../data/wq';
+import { SITE } from '../lib/site';
 interface Props { k: string }
 const { k } = Astro.props, d = WQ[k];
 const A = '<i class="bl-arw" aria-hidden="true"></i>';
+const msg: [string, string, string][] = [['Telegram', SITE.telegram, 'click_telegram'], ['MAX', SITE.max, 'click_max'], ['WhatsApp', SITE.whatsapp, 'click_whatsapp']];
 ---
 {d && <section class="wq" data-wq={k}>
   <p class="wq__n" aria-live="polite">Вопрос <b>1</b> из {d.q.length}</p>
@@ -18,7 +20,8 @@ const A = '<i class="bl-arw" aria-hidden="true"></i>';
     <p class="wq__p">{r.p}</p>
     {r.price && <dl class="wq__m"><div><dt>Цена</dt><dd>{r.price}</dd></div><div><dt>Срок</dt><dd>{r.time}</dd></div></dl>}
     <div class="ct__b">
-      <a class="ct__btn" href={r.href} data-goal="blog_quiz_cta" data-chat-open={r.chat ? '' : undefined}>{r.b}<Fragment set:html={A} /></a>
+      {r.msg ? msg.map(([t, u, g]) => <a class="ct__btn" href={u} target="_blank" rel="noopener" data-goal={g}>{t}<Fragment set:html={A} /></a>)
+        : <a class="ct__btn" href={r.href} data-goal="blog_quiz_cta" data-chat-open={r.chat ? '' : undefined}>{r.b}<Fragment set:html={A} /></a>}
       <button type="button" class="wq__back wq__re">Пройти заново</button>
     </div>
   </div>)}

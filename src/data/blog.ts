@@ -1,6 +1,6 @@
 // Блог (R60, К13). Порядок = по дате, новые первыми; от него зависят стрелки ←/→.
 // rel — «Раз вы уже здесь»: связанные посты вручную, по смыслу. ill — ключ иллюстрации из blog-ill.ts.
-// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts).
+// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo).
 // svc — slug услуг (/services/<slug>), на страницах которых выводится пост; cta — призывы в посте (CTA ниже); pin — показывать в подвале и на главной (B8).
 // card — заголовок превью (иначе title); cover — иллюстрация внутри поста (иначе ill); seo — title/description страницы; author — подпись в мете (иначе Reconcept).
 import { menteora } from './posts/menteora';
@@ -16,6 +16,7 @@ import { skolkoStoit } from './posts/skolko-stoit';
 import { obsluzhivanie } from './posts/obsluzhivanie';
 import { sajtServis } from './posts/sajt-servis';
 import { zachemSajt } from './posts/zachem-sajt';
+import { chernoeSeo } from './posts/chernoe-seo';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -48,6 +49,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Сайт-сервис: что это, примеры и цена разработки в 2027 году', d: 'Чем сайт-сервис отличается от обычного сайта, примеры сервисов, когда хватит бота или конструктора, этапы разработки, сроки и цены. Разработка на заказ.' } },
   { slug: 'rol-sajta-dla-kompanii-v-2021-godu', svc: ['business-website-development'], cta: [{ k: 'msg', at: 14, t: 'Не уверены, нужен ли вам сайт или хватит соцсетей? Опишите, откуда приходят клиенты, — Сергей Веснин ответит честно. Контакты не собираем, рассылок нет.' }, { k: 'kp', at: 30, t: 'Узнайте цену своего сайта по строкам за 2 минуты. Контакты не просим, это анонимно.' }], title: 'Зачем компании сайт в 2027 году — и когда он не нужен', card: 'Зачем компании сайт', date: '2021-04-19', upd: '2026-12-11', ill: 'zachem-sajt', rel: ['skolko-stoit-sozdat-sajt', 'chto-takoe-sajt-servis'], body: zachemSajt, author: 'Сергей Веснин',
     seo: { t: 'Зачем компании сайт в 2027 году и когда он не нужен', d: 'Зачем бизнесу сайт, если есть соцсети и маркетплейсы, когда без него можно обойтись и какой сайт выбрать. Тест на минуту: тип сайта, цена и срок.' } },
+  { slug: 'chto-takoe-chyornoe-i-beloe-seo', svc: ['business-website-development'], cta: [{ k: 'msg', at: 26, t: 'Подозреваете, что сайт под фильтром? Пришлите адрес — Сергей Веснин бесплатно проверит Вебмастер, ссылки и Метрику. Контакты не собираем, рассылок нет.' }, { k: 'msg', at: 42, t: 'Пришлите адрес сайта — Сергей Веснин найдёт нарушения и составит план белого SEO. Контакты не собираем, рассылок нет.' }, { k: 'kp', at: 43, t: 'Узнайте цену сайта, в котором SEO заложено с первого дня, за 2 минуты. Контакты не просим, это анонимно.' }], title: 'Чёрное и белое SEO в 2027 году: методы, санкции и как не потерять сайт', card: 'Чёрное и белое SEO', date: '2023-07-13', upd: '2026-12-11', ill: 'chernoe-seo', rel: ['kak-raskrutit-sajt-esli-vy-sdelali-ego-v-2022-m', '51-obsluzhivanie-sajta-kak-ne-poteryat-sajt'], body: chernoeSeo, author: 'Сергей Веснин',
+    seo: { t: 'Чёрное и белое SEO в 2027 году: методы и санкции Яндекса и Google', d: '12 методов чёрного SEO — от накрутки ПФ до скрытых команд для нейросетей — и санкции Яндекса и Google за каждый. Тест: не делает ли подрядчик чёрное SEO.' } },
 
 ];
 

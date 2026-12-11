@@ -1,10 +1,14 @@
 // Тест в посте (components/Wq.astro): один вопрос на экране, итог по ответам. Делегирование кликов — пост подменяется без перезагрузки.
 type A = Record<string, string>;
 const S = new WeakMap<HTMLElement, A>();
-const pick = (a: A) => a.act === 'cab' ? 'svc'
-  : a.act === 'pay' || a.prod === 'many' ? 'shop'
-  : a.team === 's1' && a.chk === 'no' && !['ads', 'b2b'].includes(a.src) && a.prod !== 'cplx' ? 'none'
-  : a.prod === 'one' && a.chk === 'no' && a.src !== 'b2b' ? 'landing' : 'corp';
+// Итог по ключу теста: zachem — по правилам, seo — сумма баллов (9 — нарушение в Вебмастере).
+const P: Record<string, (a: A) => string> = {
+  zachem: (a) => a.act === 'cab' ? 'svc'
+    : a.act === 'pay' || a.prod === 'many' ? 'shop'
+    : a.team === 's1' && a.chk === 'no' && !['ads', 'b2b'].includes(a.src) && a.prod !== 'cplx' ? 'none'
+    : a.prod === 'one' && a.chk === 'no' && a.src !== 'b2b' ? 'landing' : 'corp',
+  seo: (a) => { const n = Object.values(a).reduce((s, v) => s + +v, 0); return n >= 9 ? 'high' : n >= 5 ? 'mid' : 'low'; },
+};
 
 function show(w: HTMLElement, i: number) {
   const qs = [...w.querySelectorAll<HTMLElement>('.wq__q')], n = w.querySelector<HTMLElement>('.wq__n')!;
@@ -12,7 +16,7 @@ function show(w: HTMLElement, i: number) {
   qs.forEach((q, j) => (q.hidden = j !== i));
   n.hidden = i >= qs.length;
   if (i < qs.length) { n.querySelector('b')!.textContent = String(i + 1); qs[i].querySelector<HTMLElement>('.wq__opt')?.focus({ preventScroll: true }); return; }
-  const r = w.querySelector<HTMLElement>(`[data-r="${pick(S.get(w)!)}"]`)!;
+  const r = w.querySelector<HTMLElement>(`[data-r="${P[w.dataset.wq!](S.get(w)!)}"]`)!;
   r.hidden = false;
   window.goal?.('blog_quiz_done');
 }
