@@ -46,6 +46,11 @@ const SECURITY = {
 const REDIRECTS = new Map([
   ['/services/naming', '/services/brand-identity-design'],
   ['/blog/kak-v-2025-m-sdelat-prodayushij-lending-kotoryj-horosh-v-seo', '/blog/seo-dlya-lendinga'],
+  ['/blog/cto-takoe-taksonomia-sajta', '/blog/klasterizacia-kontenta-samyj-dejstvennyj-metod-seo'],
+  ['/blog/kak-sozdat-seo-klaster-za-10-minut', '/blog/klasterizacia-kontenta-samyj-dejstvennyj-metod-seo'],
+  ['/blog/seo-na-osnove-temy', '/blog/klasterizacia-kontenta-samyj-dejstvennyj-metod-seo'],
+  ['/blog/prodvizhenie-sajtov-tematicheskim-avtoritetom', '/blog/klasterizacia-kontenta-samyj-dejstvennyj-metod-seo'],
+  ['/blog/kak-prodvinut-sajt-v-yandeks-i-google-tematicheskim-avtoritetom', '/blog/klasterizacia-kontenta-samyj-dejstvennyj-metod-seo'],
   ['/blog/31-prostaa-idea-kontenta-dla-koucej', '/blog/chto-takoe-kontent-marketing-ischerpyvayushee-rukovodstvo-po-kontent-marketingu'],
   ['/services/website-management', '/services'], ['/services2', '/services'], ['/sitemap-index.xml', '/sitemap.xml'], ['/sitemap-0.xml', '/sitemap.xml'],
   ...['/portfolio', '/azalia-illustrator', '/video', '/alias'].map((p) => [p, '/']),
