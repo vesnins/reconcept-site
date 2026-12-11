@@ -12,6 +12,7 @@ import { aiConsultant } from './posts/ai-consultant';
 import { skolkoLyudej } from './posts/skolko-lyudej';
 import { kakRaskrutit } from './posts/kak-raskrutit';
 import { smeta } from './posts/smeta';
+import { skolkoStoit } from './posts/skolko-stoit';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -36,6 +37,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Сколько людей нужно, чтобы сделать сайт в 2027 году', d: 'Кто делает сайт: маркетолог, SEO, дизайнер, разработчики. Сколько человек нужно для лендинга, корпоративного сайта и магазина, сроки и цены.' } },
   { slug: '42-smeta-na-razrabotku-korporativnogo-sajta', svc: ['business-website-development'], cta: [{ k: 'ai', at: 15, t: 'Не уверены, какие функции нужны вашему сайту? Онлайн-консультант посчитает, сколько стоит каждая. Контакты не просим.' }, { k: 'msg', at: 20, t: 'Получили смету от другой студии и не понимаете, за что платите? Пришлите её — Сергей Веснин разберёт по строкам. Контакты не собираем, рассылок нет.' }, { k: 'kp', at: -1, t: 'Получите смету на свой сайт по строкам, как в этой статье, за 2 минуты. Контакты не просим, это анонимно.' }], title: 'Смета на корпоративный сайт в 2027 году', card: 'Смета на корпоративный сайт', date: '2015-11-27', upd: '2026-12-11', ill: 'smeta', rel: ['65-skolko-lyudej-nuzhno-chtoby-sdelat-sajt', 'kak-raskrutit-sajt-esli-vy-sdelali-ego-v-2022-m'], body: smeta, author: 'Сергей Веснин',
     seo: { t: 'Смета на разработку корпоративного сайта в 2027 году: пример', d: 'Реальная смета корпоративного сайта по строкам: этапы, часы, цены на Tilda и своём коде. Что можно вычеркнуть, чего нет в смете и как её проверить.' } },
+  { slug: 'skolko-stoit-sozdat-sajt', svc: ['business-website-development'], cta: [{ k: 'ai', at: 12, t: 'Не знаете, что выбрать: Tilda или свой код? Онлайн-консультант сравнит варианты под вашу задачу. Контакты не просим.' }, { k: 'msg', at: 21, t: 'Вам назвали цену сайта, и вы сомневаетесь? Пришлите предложение — Сергей Веснин скажет, чего в нём не хватает. Контакты не собираем, рассылок нет.' }, { k: 'kp', at: -1, t: 'Узнайте цену своего сайта за 2 минуты: лендинга, корпоративного сайта или магазина. Контакты не просим, это анонимно.' }], title: 'Сколько стоит создать сайт в 2027 году', card: 'Сколько стоит создать сайт', date: '2023-05-15', upd: '2026-12-11', ill: 'skolko-stoit', rel: ['42-smeta-na-razrabotku-korporativnogo-sajta', '65-skolko-lyudej-nuzhno-chtoby-sdelat-sajt'], body: skolkoStoit, author: 'Сергей Веснин',
+    seo: { t: 'Сколько стоит создать сайт в 2027 году: цены на лендинг, сайт и магазин', d: 'Цены на сайты в 2027 году: лендинг от 90 000 ₽, корпоративный сайт и магазин от 120 000 ₽. Tilda или свой код, студия или фрилансер, расходы в месяц после запуска.' } },
 ];
 
 // CTA в посте (SEO2): одна фраза + кнопка. k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
