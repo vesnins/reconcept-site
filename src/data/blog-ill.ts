@@ -18,14 +18,9 @@ const ILL: Record<string, string> = {
   }<rect class="ln" ${P} x="140" y="44" width="78" height="112"/>${
     [60, 72, 84, 96, 108, 120, 132].map((y) => `<path class="ln" ${P} d="M150 ${y}h${y % 24 ? 44 : 58}"/>`).join('')
   }<path class="ln b" ${P} d="M104 86c14-18 24-18 34 0"/><path class="ln" ${P} d="M138 86l-7-2M138 86l1-7"/><text class="lb" x="24" y="160">RU → TEXT V2 → PUBLISH</text>`,
-  team: `<rect class="ln" ${P} x="74" y="52" width="92" height="76"/><path class="ln" ${P} d="M74 66h92M84 80h48M84 92h72M84 104h60M84 116h36"/>${
-    [[30, 40], [30, 90], [30, 140], [210, 40], [210, 90], [210, 140], [120, 18], [120, 162]].map(([x, y]) => `<circle class="ln" ${P} cx="${x}" cy="${y}" r="8"/><path class="ln" ${P} d="M${x < 120 ? x + 9 : x > 120 ? x - 9 : x} ${x === 120 ? (y < 90 ? y + 9 : y - 9) : y}L${x < 120 ? 74 : x > 120 ? 166 : x} ${x === 120 ? (y < 90 ? 52 : 128) : Math.min(Math.max(y, 56), 124)}"/>`).join('')
-  }<text class="lb" x="4" y="176">TEAM · 1–15</text>`,
 };
 
 // Спиральные портреты: готовый SVG из public/blog (генератор — scripts/spiral-svg.mjs), обрезка object-fit: cover.
-const SP = new Set(['menteora', 'menteora-cam', 'sevengoals', 'sevengoals-in', 'esdnevnik', 'esdnevnik-in', 'halo-oglasi', 'halo-oglasi-in', 'ai-news-rewriter', 'ai-news-rewriter-in', 'mentor', 'author', 'ai-consultant']);
+const SP = new Set(['menteora', 'menteora-cam', 'sevengoals', 'sevengoals-in', 'esdnevnik', 'esdnevnik-in', 'halo-oglasi', 'halo-oglasi-in', 'ai-news-rewriter', 'ai-news-rewriter-in', 'mentor', 'author', 'ai-consultant', 'team']);
 export const ill = (k: string) => SP.has(k) ? `<img class="sp" src="/blog/${k}.svg" alt="" decoding="async">` : `<svg viewBox="0 0 240 180" aria-hidden="true">${ILL[k] ?? ''}</svg>`;
 
-// Для OG-картинки (сборка): линейная иллюстрация без CSS, когда нет public/blog/<k>.svg.
-export const illRaw = (k: string) => ILL[k] && `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -30 240 240"><style>.ln{fill:none;stroke:#4f483e;stroke-width:1.2}.b{stroke-width:2}.fl{fill:#4f483e}.lb{display:none}</style>${ILL[k]}</svg>`;
