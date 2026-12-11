@@ -262,3 +262,11 @@ const onScroll = () => { if (scrollY > (document.documentElement.scrollHeight - 
 if (ready) show(); else { setTimeout(go, 3e3); addEventListener('scroll', onScroll, { passive: true }); }
 if (ck) new MutationObserver(show).observe(ck, { attributes: true, attributeFilter: ['hidden'] });
 connect();
+// CTA «Спросить консультанта» в блоге (a[data-chat-open], href ?chat=kp — запасной путь с перезагрузкой): открыть чат без перехода
+document.addEventListener('click', (e) => {
+  const a = (e.target as Element).closest?.('[data-chat-open]');
+  if (!a || KP) return;
+  e.preventDefault(); ss('chat-tip', '1'); ready = shown = true; root.classList.add('cw--in');
+  if (!s.sid) { via = 'cta'; if (!soft) greet(HI_CALC, CALC); }
+  ev('tip:cta'); ev('tipo:cta'); toggle(true);
+});

@@ -1,0 +1,17 @@
+---
+// CTA внутри поста (SEO2): фраза + кнопка. kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант. Тексты по умолчанию — CTA в data/blog.ts.
+import { CTA, type Cta } from '../data/blog';
+import { SITE } from '../lib/site';
+interface Props { c: Cta }
+const { c } = Astro.props, d = { ...CTA[c.k], ...c };
+const A = '<i class="bl-arw" aria-hidden="true"></i>';
+const msg: [string, string, string][] = [['Telegram', SITE.telegram, 'click_telegram'], ['MAX', SITE.max, 'click_max'], ['WhatsApp', SITE.whatsapp, 'click_whatsapp']];
+---
+<aside class={`ct ct--${c.k}`}>
+  <p class="ct__p">{d.t}</p>
+  <div class="ct__b">
+    {c.k === 'kp' && <a class="ct__btn" href="/kp/new" data-goal="blog_cta_kp">{d.b}<Fragment set:html={A} /></a>}
+    {c.k === 'ai' && <a class="ct__btn" href="?chat=kp" data-chat-open data-goal="blog_cta_ai">{d.b}<Fragment set:html={A} /></a>}
+    {c.k === 'msg' && msg.map(([t, u, g]) => <a class="ct__btn" href={u} target="_blank" rel="noopener" data-goal={g}>{t}<Fragment set:html={A} /></a>)}
+  </div>
+</aside>

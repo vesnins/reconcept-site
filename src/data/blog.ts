@@ -1,7 +1,7 @@
 // Блог (R60, К13). Порядок = по дате, новые первыми; от него зависят стрелки ←/→.
 // rel — «Раз вы уже здесь»: связанные посты вручную, по смыслу. ill — ключ иллюстрации из blog-ill.ts.
 // body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью.
-// svc — slug услуг (/services/<slug>), на страницах которых выводится пост; pin — показывать в подвале и на главной (B8).
+// svc — slug услуг (/services/<slug>), на страницах которых выводится пост; cta — призывы в посте (CTA ниже); pin — показывать в подвале и на главной (B8).
 // card — заголовок превью (иначе title); cover — иллюстрация внутри поста (иначе ill); seo — title/description страницы; author — подпись в мете (иначе Reconcept).
 import { menteora } from './posts/menteora';
 import { sevengoals } from './posts/sevengoals';
@@ -9,8 +9,9 @@ import { esdnevnik } from './posts/esdnevnik';
 import { haloOglasi } from './posts/halo-oglasi';
 import { aiNewsRewriter } from './posts/ai-news-rewriter';
 import { aiConsultant } from './posts/ai-consultant';
+import { skolkoLyudej } from './posts/skolko-lyudej';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string };
-export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; pin?: boolean }
+export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
 export const BLOG = { title: 'Блог ReConcept — разработка и веб-продвижение', description: 'Блог Reconcept: как мы разрабатываем Telegram-ботов, мобильные приложения и автоматизацию — реальные проекты, решения и ошибки.', category: 'Кодинг', tg: 'https://t.me/reconcept', tgHandle: '@reconcept' };
 
@@ -27,14 +28,21 @@ export const POSTS: Post[] = [
     seo: { t: 'Бот-парсер квартир в Белграде: кейс Halo Oglasi — Reconcept', d: 'Бот парсит сайт недвижимости и за 3–5 минут шлёт новые квартиры в Telegram: Cloudflare, сервер на Android-телефоне. Разработка ботов на заказ.' } },
   { slug: 'ai-news-rewriter', svc: ['development'], title: 'Я написал ИИ-парсер, который рерайтит новости и публикует их в моём блоге', card: 'ИИ-парсер новостей для vesnins.ru', date: '2025-10-21', ill: 'ai-news-rewriter', cover: 'ai-news-rewriter-in', rel: ['ai-consultant', 'halo-oglasi-bot'], body: aiNewsRewriter, author: 'Сергей Веснин',
     seo: { t: 'ИИ-парсер и рерайтер новостей для WordPress — Reconcept', d: 'ИИ-робот находит новости в RSS, пишет заметки в стиле автора и кладёт черновики в WordPress. Gemini из России, cron, Telegram. Разработка на заказ.' } },
+  { slug: '65-skolko-lyudej-nuzhno-chtoby-sdelat-sajt', svc: ['business-website-development'], cta: [{ k: 'ai', at: 14 }, { k: 'msg', at: 21 }, { k: 'kp', at: -1 }], title: 'Сколько людей нужно, чтобы сделать сайт в 2027 году', card: 'Сколько людей делают сайт', date: '2016-07-14', upd: '2026-12-11', ill: 'team', rel: ['ai-consultant', 'menteora'], body: skolkoLyudej, author: 'Сергей Веснин',
+    seo: { t: 'Сколько людей нужно, чтобы сделать сайт в 2027 году', d: 'Кто делает сайт: маркетолог, SEO, дизайнер, разработчики. Сколько человек нужно для лендинга, корпоративного сайта и магазина, сроки и цены.' } },
 ];
 
-// Автор (страница /blog/author/sergei-vesnin, Schema.org Person). links — профили (sameAs).
-// Услуги для блоков в посте (B10): середина поста — короткий призыв, конец — «Услуга по теме».
-export const SVC: Record<string, { t: string; d: string; q: string }> = {
-  development: { t: 'Разработка Telegram‑ботов и ботов MAX', d: 'Боты, мини‑приложения и автоматизация под задачу бизнеса: от прототипа до приёма оплаты и поддержки.', q: 'Нужен похожий бот? Опишите задачу — оценим срок и бюджет.' },
+// CTA в посте (SEO2): одна фраза + кнопка. k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
+// at — индекс блока body, после которого стоит CTA; -1 — в конце поста. t/b — замена текста и кнопки по умолчанию.
+export type CtaK = 'kp' | 'msg' | 'ai';
+export interface Cta { k: CtaK; at: number; t?: string; b?: string }
+export const CTA: Record<CtaK, { t: string; b: string }> = {
+  kp: { t: 'Узнайте цену вашего сайта за 2 минуты. Контакты не просим, это анонимно.', b: 'Посчитать мой сайт' },
+  msg: { t: 'Опишите задачу парой фраз — Сергей Веснин сам предложит решение. Мы не собираем контакты, у нас нет рассылок.', b: '' },
+  ai: { t: 'Есть вопросы? Онлайн-консультант ответит сразу. Контакты не просим.', b: 'Спросить консультанта' },
 };
 
+// Автор (страница /blog/author/sergei-vesnin, Schema.org Person). links — профили (sameAs).
 export const AUTHOR = { slug: 'sergei-vesnin', name: 'Сергей Веснин', en: 'Sergei Vesnin', role: 'Основатель веб-студии Reconcept, разработчик', photo: '/blog/sergei-vesnin.jpg', ill: 'author',
   bio: ['С 2010 года делаю сайты, мобильные приложения, Telegram-ботов и рекламу для бизнеса. Работаю с клиентами по всему миру, среди них Эластур, E-Timing и KPMI. С двумя клиентами по Яндекс Директу работаю уже 5 лет.',
     'С 2010 года написал в блоге Reconcept больше 600 статей о разработке, веб-дизайне, маркетинге и UX. Сейчас пишу только о том, что сделал сам: от идеи и архитектуры до публикации в App Store, с ошибками и цифрами.'],

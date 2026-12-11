@@ -1,9 +1,10 @@
 // Картинки для соцсетей (og:image) 1200×630: /og/<slug>.png для постов и /og/blog.png для ленты. Генерируются при сборке.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import { AUTHOR, POSTS, ruDate } from '../../data/blog';
+import { illRaw } from '../../data/blog-ill';
 
 const f = (n: string) => readFileSync(`${process.cwd()}/src/og/${n}`);
 const fonts = [
@@ -16,7 +17,7 @@ const W = 1200, H = 630, IW = 540, INK = '#4f483e', MUTE = '#8a7d6b';
 
 type P = { ttl: string; ill: string; meta: string };
 export const getStaticPaths = () => [
-  ...POSTS.map((p) => ({ params: { slug: p.slug }, props: { ttl: p.card ?? p.title, ill: p.cover ?? p.ill, meta: `${p.author ?? 'Reconcept'} · ${ruDate(p.date)}` } })),
+  ...POSTS.map((p) => ({ params: { slug: p.slug }, props: { ttl: p.card ?? p.title, ill: p.cover ?? p.ill, meta: `${p.author ?? 'Reconcept'} · ${ruDate(p.upd ?? p.date)}` } })),
   { params: { slug: AUTHOR.slug }, props: { ttl: AUTHOR.name, ill: AUTHOR.ill, meta: 'Автор блога' } },
   { params: { slug: 'blog' }, props: { ttl: 'Блог Reconcept', ill: 'mentor', meta: 'Кодинг' } },
 ];
@@ -25,7 +26,7 @@ const el = (type: string, style: object, children?: unknown, src?: string) => ({
 
 export async function GET({ props }: { props: P }) {
   const { ttl, ill, meta } = props;
-  const svg = readFileSync(`${process.cwd()}/public/blog/${ill}.svg`).toString('base64');
+  const fp = `${process.cwd()}/public/blog/${ill}.svg`, svg = (existsSync(fp) ? readFileSync(fp) : Buffer.from(illRaw(ill) ?? '')).toString('base64');
   const fs = ttl.length <= 24 ? 68 : ttl.length <= 48 ? 56 : 44;
   const node = el('div', { width: W, height: H, display: 'flex', background: '#ece4d9', color: INK }, [
     el('div', { width: IW, height: H, display: 'flex', overflow: 'hidden', background: '#fffbf5', position: 'relative' },
