@@ -1,7 +1,7 @@
 // Тест в посте (components/Wq.astro): один вопрос на экране, итог по ответам. Делегирование кликов — пост подменяется без перезагрузки.
 type A = Record<string, string>;
 const S = new WeakMap<HTMLElement, A>();
-// Итог по ключу теста: zachem, lend — по правилам, seo — сумма баллов (9 — нарушение в Вебмастере).
+// Итог по ключу теста: zachem, lend, stat — по правилам, seo — сумма баллов (9 — нарушение в Вебмастере).
 const P: Record<string, (a: A) => string> = {
   zachem: (a) => a.act === 'cab' ? 'svc'
     : a.act === 'pay' || a.prod === 'many' ? 'shop'
@@ -10,6 +10,8 @@ const P: Record<string, (a: A) => string> = {
   lend: (a) => a.top === 'art' ? 'blog'
     : a.prod === 'many' || a.kw === 'k3' || (a.top === 'big' && a.geo === 'ru') ? 'site'
     : a.prod === 'few' || a.geo === 'cities' || a.kw === 'k2' || a.top === 'big' ? 'grow' : 'one',
+  stat: (a) => a.cyc === 'fast' || a.ask === 'no' || a.wait === 'now' ? 'ads'
+    : a.site !== 'ok' ? 'base' : a.ask === 'many' && a.who === 'me' && a.wait === 'y' ? 'fit' : 'part',
   seo: (a) => { const n = Object.values(a).reduce((s, v) => s + +v, 0); return n >= 9 ? 'high' : n >= 5 ? 'mid' : 'low'; },
 };
 

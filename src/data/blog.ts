@@ -1,6 +1,6 @@
 // Блог (R60, К13). Порядок = по дате, новые первыми; от него зависят стрелки ←/→.
 // rel — «Раз вы уже здесь»: связанные посты вручную, по смыслу. ill — ключ иллюстрации из blog-ill.ts.
-// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend).
+// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat).
 // svc — slug услуг (/services/<slug>), на страницах которых выводится пост; cta — призывы в посте (CTA ниже); pin — показывать в подвале и на главной (B8).
 // card — заголовок превью (иначе title); cover — иллюстрация внутри поста (иначе ill); seo — title/description страницы; author — подпись в мете (иначе Reconcept).
 import { menteora } from './posts/menteora';
@@ -18,6 +18,7 @@ import { sajtServis } from './posts/sajt-servis';
 import { zachemSajt } from './posts/zachem-sajt';
 import { chernoeSeo } from './posts/chernoe-seo';
 import { seoLending } from './posts/seo-lending';
+import { statejnoe } from './posts/statejnoe';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -55,6 +56,8 @@ export const POSTS: Post[] = [
 
   { slug: 'seo-dlya-lendinga', svc: ['landing-page-development'], cta: [{ k: 'ai', at: 9, t: 'Не знаете, под рекламу или под поиск сделан ваш лендинг? Онлайн-консультант разберёт за минуту. Контакты не просим.' }, { k: 'msg', at: 35, t: 'Пришлите адрес лендинга — Сергей Веснин бесплатно проверит индексацию, скорость и коммерческие факторы. Контакты не собираем, рассылок нет.' }], title: 'SEO для лендинга в 2027 году: когда одной страницы хватит, а когда нет', card: 'SEO для лендинга', date: '2023-05-05', upd: '2026-12-11', ill: 'seo-lending', rel: ['chto-takoe-chyornoe-i-beloe-seo', 'kak-raskrutit-sajt-esli-vy-sdelali-ego-v-2022-m'], body: seoLending, author: 'Сергей Веснин',
     seo: { t: 'SEO для лендинга в 2027: как продвинуть одностраничный сайт', d: 'Может ли лендинг выйти в ТОП Яндекса и Google, как проверить за 5 минут, схема «лендинг + SEO-страницы», требования 2027 года, цены и тест на 2 минуты.' } },
+  { slug: 'statejnoe-prodvizenie-sajtov-voz-mem-vas-sajt-na-seo-prodvizenie', svc: ['business-website-development'], cta: [{ k: 'ai', at: 8, t: 'Есть вопрос о продвижении вашего сайта? Онлайн-консультант ответит сразу. Контакты не просим.' }, { k: 'msg', at: 27, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно проверит его и предложит первые темы статей, которые ближе всего к заявкам. Контакты не собираем, рассылок нет.' }], title: 'Статейное продвижение сайта в 2027 году: как статьи приводят клиентов, а не только трафик', card: 'Статейное продвижение', date: '2020-10-19', upd: '2026-12-11', ill: 'statejnoe', rel: ['chto-takoe-chyornoe-i-beloe-seo', 'kak-raskrutit-sajt-esli-vy-sdelali-ego-v-2022-m'], body: statejnoe, author: 'Сергей Веснин',
+    seo: { t: 'Статейное продвижение сайта в 2027 году: план, сроки, цены', d: 'Какие статьи приводят заявки, а не только трафик, что изменили нейроответы Яндекса и Google, план работ, сроки и цены. Тест: подойдут ли статьи вашему бизнесу.' } },
 ];
 
 // CTA в посте (SEO2): одна фраза + кнопка. Не больше 2 на пост, разнесены по тексту, по смыслу (владелец, 11.12.2026). k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
