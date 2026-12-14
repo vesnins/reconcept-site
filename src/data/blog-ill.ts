@@ -20,7 +20,8 @@ const ILL: Record<string, string> = {
   }<path class="ln b" ${P} d="M104 86c14-18 24-18 34 0"/><path class="ln" ${P} d="M138 86l-7-2M138 86l1-7"/><text class="lb" x="24" y="160">RU → TEXT V2 → PUBLISH</text>`,
 };
 
-// Спиральные портреты: готовый SVG из public/blog (генератор — scripts/spiral-svg.mjs), обрезка object-fit: cover.
+// Спиральные портреты: SVG из public/blog (генератор — scripts/spiral-svg.mjs, он же делает растр public/blog/r — scripts/blog-raster.mjs).
+// На странице — растровая маска (scripts/blog-ill.ts); SVG — только для OG-картинок.
 const SP = new Set(['mnogo-lendingov', 'menteora', 'menteora-cam', 'sevengoals', 'sevengoals-in', 'esdnevnik', 'esdnevnik-in', 'halo-oglasi', 'halo-oglasi-in', 'ai-news-rewriter', 'ai-news-rewriter-in', 'mentor', 'author', 'ai-consultant', 'team', 'promo', 'smeta', 'skolko-stoit', 'obsluzhivanie', 'sajt-servis', 'zachem-sajt', 'chernoe-seo', 'seo-lending', 'statejnoe', 'kontent', 'domen', 'klaster', 'mify', 'magazin', 'podbor', 'indeks', 'seo']);
-export const ill = (k: string) => SP.has(k) ? `<img class="sp" src="/blog/${k}.svg" alt="" decoding="async">` : `<svg viewBox="0 0 240 180" aria-hidden="true">${ILL[k] ?? ''}</svg>`;
+export const ill = (k: string) => SP.has(k) ? `<i class="sp" data-k="${k}"></i>` : `<svg viewBox="0 0 240 180" aria-hidden="true">${ILL[k] ?? ''}</svg>`;
 
