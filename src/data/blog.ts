@@ -29,6 +29,7 @@ import { podbor } from './posts/podbor';
 import { indeks } from './posts/indeks';
 import { seoOpt } from './posts/seo';
 import { srokSeo } from './posts/srok-seo';
+import { platforma } from './posts/platforma';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -88,6 +89,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Поисковая оптимизация сайта (SEO) в 2027: что даёт заявки', d: 'Из чего состоит SEO в 2027 году, как Алиса AI и ИИ-ответы Google меняют поиск, как измерять результат, план на 3 месяца, расчёт заявок, тест и цены.' } },
   { slug: 'skolko-vremeni-zanimatsya-seo-chtoby-uvidet-rezultaty', svc: ['business-website-development'], cta: [{ k: 'ai', at: 14, t: 'Не знаете, сколько ждать результата от SEO в вашей нише? Онлайн-консультант подскажет за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно оценит, через сколько месяцев поиск может приводить вам заявки и что сделать первым. Контакты не собираем, рассылок нет.' }], title: 'Сколько времени заниматься SEO, чтобы увидеть результат: сроки в 2027 году', card: 'Сколько ждать результата от SEO', date: '2026-12-14', ill: 'srok-seo', rel: ['poiskovaya-optimizaciya-sajta-seo', 'podbor-poiskovyh-zaprosov'], body: srokSeo, author: 'Сергей Веснин',
     seo: { t: 'Сколько ждать результата от SEO в 2027: сроки по месяцам', d: 'Когда SEO даёт первые заявки: данные Ahrefs и Google, сроки по месяцам и для разных сайтов, как ускорить, контрольные точки, расчёт окупаемости, тест и цены.' } },
+  { slug: 'na-chyom-delat-internet-magazin', svc: ['e-commerce-website-development'], cta: [{ k: 'ai', at: 22, t: 'Не знаете, какая платформа потянет ваш каталог? Онлайн-консультант сравнит варианты и посчитает цену за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес магазина или напишите, что продаёте и где покупатели, — Сергей Веснин бесплатно подскажет, на чём делать магазин и стоит ли переезжать. Контакты не собираем, рассылок нет.' }], title: 'На чём делать интернет-магазин в 2027 году: платформы для России и для продаж за рубеж', card: 'На чём делать интернет-магазин', date: '2026-12-14', ill: 'platforma', rel: ['citajte-esli-vy-delaete-internet-magazin-ctoby-zarabatyvat-den-gi', 'skolko-stoit-sozdat-sajt'], body: platforma, author: 'Сергей Веснин',
+    seo: { t: 'На чём делать интернет-магазин в 2027: Tilda, Битрикс, Shopify', d: 'Tilda, InSales, 1С-Битрикс или свой код — что выбрать для России, когда нужен Shopify для продаж за рубеж, комиссии маркетплейсов, цены, ошибки и тест.' } },
 ];
 // CTA в посте (SEO2): одна фраза + кнопка. Не больше 2 на пост, разнесены по тексту, по смыслу (владелец, 11.12.2026). k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
 // at — индекс блока body, после которого стоит CTA; -1 — в конце поста. t/b — замена текста и кнопки по умолчанию.

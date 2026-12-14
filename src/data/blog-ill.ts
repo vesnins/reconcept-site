@@ -22,6 +22,6 @@ const ILL: Record<string, string> = {
 
 // Спиральные портреты: SVG из public/blog (генератор — scripts/spiral-svg.mjs, он же делает растр public/blog/r — scripts/blog-raster.mjs).
 // На странице — растровая маска (scripts/blog-ill.ts); SVG — только для OG-картинок.
-const SP = new Set(['mnogo-lendingov', 'menteora', 'menteora-cam', 'sevengoals', 'sevengoals-in', 'esdnevnik', 'esdnevnik-in', 'halo-oglasi', 'halo-oglasi-in', 'ai-news-rewriter', 'ai-news-rewriter-in', 'mentor', 'author', 'ai-consultant', 'team', 'promo', 'smeta', 'skolko-stoit', 'obsluzhivanie', 'sajt-servis', 'zachem-sajt', 'chernoe-seo', 'seo-lending', 'statejnoe', 'kontent', 'domen', 'klaster', 'mify', 'magazin', 'podbor', 'indeks', 'seo', 'srok-seo']);
+const SP = new Set(['platforma', 'mnogo-lendingov', 'menteora', 'menteora-cam', 'sevengoals', 'sevengoals-in', 'esdnevnik', 'esdnevnik-in', 'halo-oglasi', 'halo-oglasi-in', 'ai-news-rewriter', 'ai-news-rewriter-in', 'mentor', 'author', 'ai-consultant', 'team', 'promo', 'smeta', 'skolko-stoit', 'obsluzhivanie', 'sajt-servis', 'zachem-sajt', 'chernoe-seo', 'seo-lending', 'statejnoe', 'kontent', 'domen', 'klaster', 'mify', 'magazin', 'podbor', 'indeks', 'seo', 'srok-seo']);
 export const ill = (k: string) => SP.has(k) ? `<i class="sp" data-k="${k}"></i>` : `<svg viewBox="0 0 240 180" aria-hidden="true">${ILL[k] ?? ''}</svg>`;
 

@@ -2,7 +2,7 @@
 type A = Record<string, string>;
 const S = new WeakMap<HTMLElement, A>();
 const sum = (a: A) => Object.values(a).reduce((s, v) => s + +v, 0);
-// Итог по ключу теста: zachem, lend, stat, kont, klas, lmif, mag, mnl, zap, ind, opt, srok — по правилам, seo и dom — сумма баллов (9 в seo — нарушение в Вебмастере).
+// Итог по ключу теста: zachem, lend, stat, kont, klas, lmif, mag, mnl, zap, ind, opt, srok, plat — по правилам, seo и dom — сумма баллов (9 в seo — нарушение в Вебмастере).
 const P: Record<string, (a: A) => string> = {
   zachem: (a) => a.act === 'cab' ? 'svc'
     : a.act === 'pay' || a.prod === 'many' ? 'shop'
@@ -23,6 +23,7 @@ const P: Record<string, (a: A) => string> = {
   ind: (a) => a.gsc === 'no' ? 'setup' : a.chg === 'yes' && a.traf === 'drop' ? 'move' : a.svc !== 'all' && a.txt === 'tpl' ? 'qual' : a.svc !== 'all' ? 'tech' : 'ok',
   opt: (a) => a.wait === 'now' ? 'ads' : a.site !== 'ok' ? 'base' : a.acc === 'no' || a.seo === 'ctr' ? 'audit' : a.seo === 'none' ? 'plan' : 'grow',
   srok: (a) => a.wait === 'now' ? 'ads' : a.site !== 'ok' ? 'base' : a.seo === 'ctr' ? 'audit' : a.seo === 'self' ? 'grow' : a.age === 'new' ? 'new' : 'plan',
+  plat: (a) => a.geo === 'world' ? 'world' : a.geo === 'both' ? 'both' : a.fn !== 'std' || a.sku === 's3' ? 'code' : a.sku === 's2' ? 'grow' : 'tilda',
   zap: (a) => a.wait === 'now' ? 'ads' : a.svc !== 'ok' ? 'base' : a.traf === 'many' && a.lead !== 'yes' ? 'leak' : a.list !== 'me' || a.lead === 'no' ? 'plan' : 'grow',
   seo: (a) => { const n = sum(a); return n >= 9 ? 'high' : n >= 5 ? 'mid' : 'low'; },
   dom: (a) => { const n = sum(a); return n >= 7 ? 'high' : n >= 3 ? 'mid' : 'low'; },
