@@ -27,6 +27,7 @@ import { magazin } from './posts/magazin';
 import { mnogoLendingov } from './posts/mnogo-lendingov';
 import { podbor } from './posts/podbor';
 import { indeks } from './posts/indeks';
+import { seoOpt } from './posts/seo';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -82,6 +83,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Подбор поисковых запросов в 2027: как найти те, что продают', d: 'Почему трафик есть, а заявок нет. Типы запросов, Вордстат и Вебмастер с кластерами, Алиса AI, инструкция в 7 шагов, пример, ошибки, цены и сроки.' } },
   { slug: 'pocemu-google-ne-indeksiruet-nekotorye-stranicy-moego-sajta', svc: ['business-website-development'], cta: [{ k: 'ai', at: 22, t: 'Не уверены, нормально ли, что часть страниц вне индекса? Спросите онлайн-консультанта — ответит за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно проверит, какие страницы выпали из Google и Яндекса и почему. Контакты не собираем, рассылок нет.' }], title: 'Почему Google не индексирует страницы сайта и как вернуть их в поиск', card: 'Почему страницы не в индексе', date: '2026-12-14', ill: 'indeks', rel: ['podbor-poiskovyh-zaprosov', 'kak-raskrutit-sajt-esli-vy-sdelali-ego-v-2022-m'], body: indeks, author: 'Сергей Веснин',
     seo: { t: 'Почему Google не индексирует страницы сайта: причины и решение', d: 'Как за 15 минут проверить индексацию в Search Console и Вебмастере, что значат статусы, почему страницы выпадают в 2026–2027 годах, 7 шагов, пример, цены.' } },
+  { slug: 'poiskovaya-optimizaciya-sajta-seo', svc: ['business-website-development'], cta: [{ k: 'ai', at: 16, t: 'Не знаете, с какой страницы начать SEO в вашей нише? Онлайн-консультант подскажет за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно проверит, по каким запросам вас находят, какие страницы не в поиске и где теряются заявки. Контакты не собираем, рассылок нет.' }], title: 'Поисковая оптимизация сайта (SEO) в 2027 году: как сделать, чтобы поиск приводил заявки', card: 'Поисковая оптимизация сайта', date: '2026-12-14', ill: 'seo', rel: ['podbor-poiskovyh-zaprosov', 'pocemu-google-ne-indeksiruet-nekotorye-stranicy-moego-sajta'], body: seoOpt, author: 'Сергей Веснин',
+    seo: { t: 'Поисковая оптимизация сайта (SEO) в 2027: что даёт заявки', d: 'Из чего состоит SEO в 2027 году, как Алиса AI и ИИ-ответы Google меняют поиск, как измерять результат, план на 3 месяца, расчёт заявок, тест и цены.' } },
 ];
 
 // CTA в посте (SEO2): одна фраза + кнопка. Не больше 2 на пост, разнесены по тексту, по смыслу (владелец, 11.12.2026). k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
