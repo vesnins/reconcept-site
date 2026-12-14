@@ -159,14 +159,12 @@ kak-sdelat-sajt-dlya-produkta-s-nulevyim-potrebitelskim-opyitom
 kak-sdelat-sajt-kak-u-vsex-i-ne-poxozhij-ni-na-odin
 kak-sdelat-sajt-na-slozhnuyu-temu-prostyim-i-ponyatnyim
 kak-sdelat-stranicu-blagodarnosti-6-primerov
-kak-sdelat-stranicu-nicego-ne-najdeno-v-internet-magazine
 kak-snimat-video-otzyvy
 kak-sotrudniki-mogut-povysit-uroven-organiceskogo-ohvata-vasih-publikacij-v-socsetah
 kak-sozdat-biznes-iz-soobshestva-strategiya-web3
 kak-sozdat-ideal-nyj-profil-klienta
 kak-sozdat-nft
 kak-sozdavat-szatye-stranicy-kotorye-generiruut-tonny-lidov
-kak-sproektirovat-pravil-nyj-interfejs-oplaty
 kak-stat-inflyuenserom-vsyo-chto-vam-nuzhno-znat
 kak-ubedit-zakazcika-no-ne-vparivat
 kak-ubit-svoj-sajt-na-primere-multfilma-novoe-prostokvashino
