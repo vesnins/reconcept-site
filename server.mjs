@@ -6,6 +6,7 @@ import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chat } from './chat.mjs';
 import { kp } from './kp.mjs';
+import { GONE } from './gone.mjs';
 
 const ROOT = fileURLToPath(new URL('./dist/', import.meta.url));
 const PORT = Number(process.env.PORT || 4321);
@@ -141,9 +142,9 @@ async function serveStatic(req, res, url) {
   return false;
 }
 
-async function notFound(res) {
+async function notFound(res, code = 404) {
   const p = join(ROOT, '404.html');
-  res.writeHead(404, { ...SECURITY, 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store' });
+  res.writeHead(code, { ...SECURITY, 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store', ...(code === 410 && { 'X-Robots-Tag': 'noindex' }) });
   if (await file(p)) createReadStream(p).pipe(res); else res.end('Not found');
 }
 
@@ -164,7 +165,7 @@ http.createServer(async (req, res) => {
     if (to) { res.writeHead(301, { Location: to }); return res.end(); }
     if (url.pathname === '/kp/chat') { url.searchParams.set('chat', 'kp'); res.writeHead(302, { Location: '/' + url.search }); return res.end(); } // короткая ссылка на чат с КП (реклама)
     if (await serveStatic(req, res, url)) return;
-    return notFound(res);
+    return notFound(res, GONE.has(url.pathname) ? 410 : 404);
   } catch (e) {
     console.error(e);
     if (!res.headersSent) res.writeHead(500, { 'Cache-Control': 'no-store' }); res.end();
