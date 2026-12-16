@@ -1,6 +1,6 @@
 // Блог (R60, К13). Порядок = по дате, новые первыми; от него зависят стрелки ←/→.
 // rel — «Раз вы уже здесь»: связанные посты вручную, по смыслу. ill — ключ иллюстрации из blog-ill.ts.
-// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif, mag, mnl, zap, ind, redz, redk, korp, dov, lid, exp).
+// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif, mag, mnl, zap, ind, redz, redk, korp, dov, lid, exp, tz).
 // svc — slug услуг (/services/<slug>), на страницах которых выводится пост; cta — призывы в посте (CTA ниже); pin — показывать в подвале и на главной (B8).
 // card — заголовок превью (иначе title); cover — иллюстрация внутри поста (иначе ill); seo — title/description страницы; author — подпись в мете (иначе Reconcept).
 import { menteora } from './posts/menteora';
@@ -36,6 +36,7 @@ import { korpBlog } from './posts/korp-blog';
 import { doverie } from './posts/doverie';
 import { lidogen } from './posts/lidogen';
 import { ekspert } from './posts/ekspert';
+import { tz } from './posts/tz';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -109,6 +110,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Сайт для лидогенерации в 2027: структура, цены, расчёт', d: 'Как устроен сайт, который приводит заявки из поиска: 5 типов страниц, страница услуги по шагам, цены от 120 000 ₽, сравнение с рекламой и тест.' } },
   { slug: 'prokachali-ekspertnost-rasskazhite-ob-etom', svc: ['business-website-development', 'landing-page-development'], cta: [{ k: 'ai', at: 20, t: 'Хватит ли вам одной страницы и сколько она стоит? Онлайн-консультант посчитает за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Напишите, чем вы занимаетесь и кто ваши клиенты, — Сергей Веснин бесплатно подскажет, какой сайт вам нужен и с чего начать. Контакты не собираем, рассылок нет.' }], title: 'Сайт эксперта в 2027 году: как превратить опыт в заявки', card: 'Сайт эксперта', date: '2026-12-16', ill: 'ekspert', rel: ['64-sajty-5-go-pokoleniya', 'zavoevat_doverie_i_uvelichit_prodazhi_metod_kotoryj_ne_ispolzuyut_90_vashikh_konkurentov'], body: ekspert, author: 'Сергей Веснин',
     seo: { t: 'Сайт эксперта в 2027: что написать, цены, примеры фраз, тест', d: 'Как сделать личный сайт специалиста, который приводит клиентов: первый экран, страницы, правила для адвокатов и врачей, цены от 90 000 ₽, окупаемость и тест.' } },
+  { slug: 'kak-napisat-texnicheskoe-zadanie-na-sozdanie-sajta', svc: ['business-website-development', 'landing-page-development', 'e-commerce-website-development'], cta: [{ k: 'ai', at: 27, t: 'Не хочется писать ТЗ? Ответьте онлайн-консультанту на несколько вопросов — он поможет сформулировать задачу и посчитает цену. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите своё задание или просто три предложения о том, зачем вам сайт, — Сергей Веснин бесплатно скажет, чего не хватает и за что можно не платить. Контакты не собираем, рассылок нет.' }], title: 'ТЗ на создание сайта в 2027 году: что написать, чтобы получить точную цену и сайт, который продаёт', card: 'ТЗ на создание сайта', date: '2026-12-16', ill: 'tz', rel: ['42-smeta-na-razrabotku-korporativnogo-sajta', 'skolko-stoit-sozdat-sajt'], body: tz, author: 'Сергей Веснин',
+    seo: { t: 'ТЗ на создание сайта в 2027: шаблон, пример и тест', d: 'Как написать техническое задание на сайт: шаблон на одну страницу, заполненный пример, что указать для магазина, лендинга и сервиса, что проверить до договора.' } },
 ];
 // CTA в посте (SEO2): одна фраза + кнопка. Не больше 2 на пост, разнесены по тексту, по смыслу (владелец, 11.12.2026). k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
 // at — индекс блока body, после которого стоит CTA; -1 — в конце поста. t/b — замена текста и кнопки по умолчанию.
