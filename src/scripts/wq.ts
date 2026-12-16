@@ -2,7 +2,7 @@
 type A = Record<string, string>;
 const S = new WeakMap<HTMLElement, A>();
 const sum = (a: A) => Object.values(a).reduce((s, v) => s + +v, 0);
-// Итог по ключу теста: zachem, lend, stat, kont, klas, lmif, mag, mnl, zap, ind, opt, srok, plat, redz, redk, korp, dov, lid, exp, tz, sell — по правилам, seo и dom — сумма баллов (9 в seo — нарушение в Вебмастере).
+// Итог по ключу теста: zachem, lend, stat, kont, klas, lmif, mag, mnl, zap, ind, opt, srok, plat, redz, redk, korp, dov, lid, exp, tz, sell, conv — по правилам, seo и dom — сумма баллов (9 в seo — нарушение в Вебмастере).
 const P: Record<string, (a: A) => string> = {
   zachem: (a) => a.act === 'cab' ? 'svc'
     : a.act === 'pay' || a.prod === 'many' ? 'shop'
@@ -31,6 +31,7 @@ const P: Record<string, (a: A) => string> = {
   exp: (a) => a.wait === 'now' ? 'ads' : a.site !== 'ok' ? (a.svc === 'one' ? 'one' : 'many') : a.proof === 'no' ? 'proof' : a.step === 'no' ? 'step' : 'grow',
   tz: (a) => a.goal !== 'yes' ? 'goal' : a.type === 'svc' ? 'svc' : a.doc === 'long' ? 'cut' : a.text === 'no' ? 'text' : a.type,
   sell: (a) => a.traf === 'dk' ? 'count' : a.traf === 'low' ? 'ads' : a.ans === 'slow' ? 'lost' : a.look === 'bad' ? 'base' : a.page === 'list' ? 'struct' : a.page === 'thin' ? 'page' : a.price === 'no' ? 'price' : a.act === 'no' ? 'act' : 'audit',
+  conv: (a) => a.num === 'dk' ? 'count' : a.mob === 'bad' ? 'fresh' : a.mob === 'slow' ? 'speed' : a.ad === 'no' ? 'match' : a.deal === 'no' ? 'qual' : a.proof === 'no' ? 'proof' : a.form === 'long' ? 'form' : a.num === 'ok' ? 'grow' : 'audit',
   plat: (a) => a.geo === 'world' ? 'world' : a.geo === 'both' ? 'both' : a.fn !== 'std' || a.sku === 's3' ? 'code' : a.sku === 's2' ? 'grow' : 'tilda',
   zap: (a) => a.wait === 'now' ? 'ads' : a.svc !== 'ok' ? 'base' : a.traf === 'many' && a.lead !== 'yes' ? 'leak' : a.list !== 'me' || a.lead === 'no' ? 'plan' : 'grow',
   seo: (a) => { const n = sum(a); return n >= 9 ? 'high' : n >= 5 ? 'mid' : 'low'; },
