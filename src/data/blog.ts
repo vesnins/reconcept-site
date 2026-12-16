@@ -1,6 +1,6 @@
 // Блог (R60, К13). Порядок = по дате, новые первыми; от него зависят стрелки ←/→.
 // rel — «Раз вы уже здесь»: связанные посты вручную, по смыслу. ill — ключ иллюстрации из blog-ill.ts.
-// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif, mag, mnl, zap, ind, redz, redk, korp, dov, lid, exp, tz).
+// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif, mag, mnl, zap, ind, redz, redk, korp, dov, lid, exp, tz, sell).
 // svc — slug услуг (/services/<slug>), на страницах которых выводится пост; cta — призывы в посте (CTA ниже); pin — показывать в подвале и на главной (B8).
 // card — заголовок превью (иначе title); cover — иллюстрация внутри поста (иначе ill); seo — title/description страницы; author — подпись в мете (иначе Reconcept).
 import { menteora } from './posts/menteora';
@@ -37,6 +37,7 @@ import { doverie } from './posts/doverie';
 import { lidogen } from './posts/lidogen';
 import { ekspert } from './posts/ekspert';
 import { tz } from './posts/tz';
+import { neProdayot } from './posts/ne-prodayot';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -112,6 +113,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Сайт эксперта в 2027: что написать, цены, примеры фраз, тест', d: 'Как сделать личный сайт специалиста, который приводит клиентов: первый экран, страницы, правила для адвокатов и врачей, цены от 90 000 ₽, окупаемость и тест.' } },
   { slug: 'kak-napisat-texnicheskoe-zadanie-na-sozdanie-sajta', svc: ['business-website-development', 'landing-page-development', 'e-commerce-website-development'], cta: [{ k: 'ai', at: 27, t: 'Не хочется писать ТЗ? Ответьте онлайн-консультанту на несколько вопросов — он поможет сформулировать задачу и посчитает цену. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите своё задание или просто три предложения о том, зачем вам сайт, — Сергей Веснин бесплатно скажет, чего не хватает и за что можно не платить. Контакты не собираем, рассылок нет.' }], title: 'ТЗ на создание сайта в 2027 году: что написать, чтобы получить точную цену и сайт, который продаёт', card: 'ТЗ на создание сайта', date: '2026-12-16', ill: 'tz', rel: ['42-smeta-na-razrabotku-korporativnogo-sajta', 'skolko-stoit-sozdat-sajt'], body: tz, author: 'Сергей Веснин',
     seo: { t: 'ТЗ на создание сайта в 2027: шаблон, пример и тест', d: 'Как написать техническое задание на сайт: шаблон на одну страницу, заполненный пример, что указать для магазина, лендинга и сервиса, что проверить до договора.' } },
+  { slug: 'pochemu-moj-sajt-ne-prodayot', svc: ['business-website-development', 'landing-page-development', 'development'], cta: [{ k: 'ai', at: 42, t: 'Не знаете, хватит правок или нужен новый сайт? Опишите ситуацию онлайн-консультанту, он подскажет и посчитает цену. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно посмотрит, на каком шаге уходят клиенты, и скажет, что исправить первым. Контакты не собираем, рассылок нет.' }], title: 'Почему сайт не продаёт в 2027 году: 8 причин и решения ведущих компаний мира', card: 'Почему сайт не продаёт', date: '2026-12-16', ill: 'ne-prodayot', rel: ['zavoevat_doverie_i_uvelichit_prodazhi_metod_kotoryj_ne_ispolzuyut_90_vashikh_konkurentov', '64-sajty-5-go-pokoleniya'], body: neProdayot, author: 'Сергей Веснин',
+    seo: { t: 'Почему сайт не продаёт: 8 причин и опыт лучших компаний', d: 'Есть сайт, но нет заявок? 8 причин и что в таких случаях сделали Google, Microsoft, Expedia и River Pools. Примеры «было — стало», тест и порядок исправлений.' } },
 ];
 // CTA в посте (SEO2): одна фраза + кнопка. Не больше 2 на пост, разнесены по тексту, по смыслу (владелец, 11.12.2026). k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
 // at — индекс блока body, после которого стоит CTA; -1 — в конце поста. t/b — замена текста и кнопки по умолчанию.
