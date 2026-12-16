@@ -279,7 +279,6 @@ umoritel-nye-primery-toksicnogo-teksta-dla-sajta
 utp-sajta-ne-zanimajtes-erundoj
 ux-pisatel
 uznaj-kak-tochno-podobrat-portret-celevoj-auditorii
-uznajte-kak-dizajn-sajta-vliyaet-na-seo
 v-aprele-rynok-ecommerce-v-ssa-vyros-na-49
 v-pogone-za-metrikami-ludi-zabyvaut-pro-dizajn
 vakansiya-veb-dizajnera

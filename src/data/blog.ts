@@ -1,6 +1,6 @@
 // Блог (R60, К13). Порядок = по дате, новые первыми; от него зависят стрелки ←/→.
 // rel — «Раз вы уже здесь»: связанные посты вручную, по смыслу. ill — ключ иллюстрации из blog-ill.ts.
-// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif, mag, mnl, zap, ind, redz, redk).
+// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif, mag, mnl, zap, ind, redz, redk, korp).
 // svc — slug услуг (/services/<slug>), на страницах которых выводится пост; cta — призывы в посте (CTA ниже); pin — показывать в подвале и на главной (B8).
 // card — заголовок превью (иначе title); cover — иллюстрация внутри поста (иначе ill); seo — title/description страницы; author — подпись в мете (иначе Reconcept).
 import { menteora } from './posts/menteora';
@@ -32,6 +32,7 @@ import { srokSeo } from './posts/srok-seo';
 import { platforma } from './posts/platforma';
 import { redizajn } from './posts/redizajn';
 import { redizajnSajta } from './posts/redizajn-sajta';
+import { korpBlog } from './posts/korp-blog';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -97,6 +98,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Редизайн интернет-магазина в 2027: 4 способа вернуть продажи', d: 'Где магазин теряет покупателей: оформление заказа, поиск, карточка товара, телефон. Когда хватит правок, когда нужен редизайн, как не потерять SEO, цены и тест.' } },
   { slug: 'tri-vida-redizajna-sajta', svc: ['business-website-development'], cta: [{ k: 'ai', at: 14, t: 'Не знаете, хватит ли вам частичного редизайна или нужен новый сайт? Онлайн-консультант подскажет и посчитает цену за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно найдёт, где сайт теряет заявки, и скажет, какой редизайн нужен. Контакты не собираем, рассылок нет.' }], title: 'Редизайн корпоративного сайта в 2027 году: когда пора, сколько стоит и как не потерять позиции', card: 'Редизайн корпоративного сайта', date: '2026-12-14', ill: 'redizajn-sajta', rel: ['chetyre-sposoba-prokachat-dizajn-internet-magazina', '42-smeta-na-razrabotku-korporativnogo-sajta'], body: redizajnSajta, author: 'Сергей Веснин',
     seo: { t: 'Редизайн корпоративного сайта в 2027: виды, этапы, цены', d: 'Редизайн сайта компании: признаки, что пора, 3 вида редизайна, что нужно на сайте в 2027 году, как не потерять трафик, ошибки, цены от 120 000 ₽ и тест.' } },
+  { slug: 'kak-pisat-korporativnyj-blog-chtoby-on-stal-populyarnym', svc: ['business-website-development'], cta: [{ k: 'ai', at: 12, t: 'Не знаете, о чём писать именно вам и сколько это стоит? Онлайн-консультант подскажет за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно предложит 5 тем для блога, которые ближе всего к заявкам. Контакты не собираем, рассылок нет.' }], title: 'Корпоративный блог в 2027 году: о чём писать, сколько стоит и как получать заявки', card: 'Корпоративный блог', date: '2026-12-16', ill: 'korp-blog', rel: ['klasterizacia-kontenta-samyj-dejstvennyj-metod-seo', 'statejnoe-prodvizenie-sajtov-voz-mem-vas-sajt-na-seo-prodvizenie'], body: korpBlog, author: 'Сергей Веснин',
+    seo: { t: 'Корпоративный блог в 2027: темы, цены, кто ведёт, заявки', d: 'Как вести блог компании, чтобы он приводил клиентов: 12 тем, кто пишет, где публиковать, блог под ключ от 160 000 ₽, расчёт окупаемости и тест.' } },
 ];
 // CTA в посте (SEO2): одна фраза + кнопка. Не больше 2 на пост, разнесены по тексту, по смыслу (владелец, 11.12.2026). k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
 // at — индекс блока body, после которого стоит CTA; -1 — в конце поста. t/b — замена текста и кнопки по умолчанию.
