@@ -1,6 +1,6 @@
 // Блог (R60, К13). Порядок = по дате, новые первыми; от него зависят стрелки ←/→.
 // rel — «Раз вы уже здесь»: связанные посты вручную, по смыслу. ill — ключ иллюстрации из blog-ill.ts.
-// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif, mag, mnl, zap, ind, redz, redk, korp, dov).
+// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif, mag, mnl, zap, ind, redz, redk, korp, dov, lid).
 // svc — slug услуг (/services/<slug>), на страницах которых выводится пост; cta — призывы в посте (CTA ниже); pin — показывать в подвале и на главной (B8).
 // card — заголовок превью (иначе title); cover — иллюстрация внутри поста (иначе ill); seo — title/description страницы; author — подпись в мете (иначе Reconcept).
 import { menteora } from './posts/menteora';
@@ -34,6 +34,7 @@ import { redizajn } from './posts/redizajn';
 import { redizajnSajta } from './posts/redizajn-sajta';
 import { korpBlog } from './posts/korp-blog';
 import { doverie } from './posts/doverie';
+import { lidogen } from './posts/lidogen';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -103,6 +104,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Корпоративный блог в 2027: темы, цены, кто ведёт, заявки', d: 'Как вести блог компании, чтобы он приводил клиентов: 12 тем, кто пишет, где публиковать, блог под ключ от 160 000 ₽, расчёт окупаемости и тест.' } },
   { slug: 'zavoevat_doverie_i_uvelichit_prodazhi_metod_kotoryj_ne_ispolzuyut_90_vashikh_konkurentov', svc: ['business-website-development'], cta: [{ k: 'ai', at: 15, t: 'Не знаете, какие обещания на вашем сайте вызывают сомнения? Спросите онлайн-консультанта — ответит за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно покажет, где сайт теряет доверие и заявки. Контакты не собираем, рассылок нет.' }], title: 'Доверие к сайту в 2027 году: почему посетители не оставляют заявку и как это исправить', card: 'Доверие к сайту', date: '2026-12-16', ill: 'doverie', rel: ['tri-vida-redizajna-sajta', 'kak-pisat-korporativnyj-blog-chtoby-on-stal-populyarnym'], body: doverie, author: 'Сергей Веснин',
     seo: { t: 'Доверие к сайту в 2027: почему нет заявок и что исправить', d: 'Почему посетители не оставляют заявку: 7 причин недоверия к сайту, чем доказать обещания, каким отзывам верят, план на неделю, цены и тест.' } },
+  { slug: '64-sajty-5-go-pokoleniya', svc: ['business-website-development'], cta: [{ k: 'ai', at: 22, t: 'Сколько страниц нужно вашему сайту и сколько это стоит? Онлайн-консультант посчитает за минуту. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно покажет, где теряются заявки и что исправить первым. Контакты не собираем, рассылок нет.' }], title: 'Сайт для лидогенерации в 2027 году: как он устроен и почему приводит заявки без рекламы', card: 'Сайт для лидогенерации', date: '2026-12-16', ill: 'lidogen', rel: ['zavoevat_doverie_i_uvelichit_prodazhi_metod_kotoryj_ne_ispolzuyut_90_vashikh_konkurentov', 'podbor-poiskovyh-zaprosov'], body: lidogen, author: 'Сергей Веснин',
+    seo: { t: 'Сайт для лидогенерации в 2027: структура, цены, расчёт', d: 'Как устроен сайт, который приводит заявки из поиска: 5 типов страниц, страница услуги по шагам, цены от 120 000 ₽, сравнение с рекламой и тест.' } },
 ];
 // CTA в посте (SEO2): одна фраза + кнопка. Не больше 2 на пост, разнесены по тексту, по смыслу (владелец, 11.12.2026). k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
 // at — индекс блока body, после которого стоит CTA; -1 — в конце поста. t/b — замена текста и кнопки по умолчанию.
