@@ -25,6 +25,7 @@ const rdp = (p) => {
 };
 let o = '';
 for (const s of subs) {
+  if (s.length < 2) continue; // одна точка дала бы «l» без координат — путь обрывается, углы обложки пустые
   const p = rdp(s); o += `M${p[0][0]} ${p[0][1]}l`; // после «l» пары идут без буквы: «-» или пробел — разделитель
   for (let n = 1; n < p.length; n++) for (const v of [p[n][0] - p[n - 1][0], p[n][1] - p[n - 1][1]]) o += (v < 0 || o.endsWith('l') ? '' : ' ') + v;
 }
