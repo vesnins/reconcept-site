@@ -1,6 +1,6 @@
 // Блог (R60, К13). Порядок = по дате, новые первыми; от него зависят стрелки ←/→.
 // rel — «Раз вы уже здесь»: связанные посты вручную, по смыслу. ill — ключ иллюстрации из blog-ill.ts.
-// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif, mag, mnl, zap, ind, redz, redk, korp, dov, lid, exp, tz, sell, conv, mot).
+// body: { p } абзац (HTML), { lead } подводка, { h } подзаголовок, { ul }/{ ol } списки (HTML), { tbl } таблица (1-я строка — шапка), { fig, cap } иллюстрация с подписью, { quiz } тест (data/wq.ts: zachem, seo, lend, stat, kont, dom, klas, lmif, mag, mnl, zap, ind, redz, redk, korp, dov, lid, exp, tz, sell, conv, mot, firm).
 // svc — slug услуг (/services/<slug>), на страницах которых выводится пост; cta — призывы в посте (CTA ниже); pin — показывать в подвале и на главной (B8).
 // card — заголовок превью (иначе title); cover — иллюстрация внутри поста (иначе ill); seo — title/description страницы; author — подпись в мете (иначе Reconcept).
 import { menteora } from './posts/menteora';
@@ -40,6 +40,7 @@ import { tz } from './posts/tz';
 import { neProdayot } from './posts/ne-prodayot';
 import { konversiya } from './posts/konversiya';
 import { psihologiya } from './posts/psihologiya';
+import { korpSajt } from './posts/korp-sajt';
 export type Block = { p: string } | { lead: string } | { h: string } | { ul: string[] } | { ol: string[] } | { tbl: string[][] } | { fig: string; cap?: string } | { quiz: string };
 export interface Post { slug: string; title: string; card?: string; date: string; ill: string; cover?: string; rel: string[]; body: Block[]; seo?: { t: string; d: string }; author?: string; upd?: string; svc?: string[]; cta?: Cta[]; pin?: boolean }
 
@@ -121,6 +122,8 @@ export const POSTS: Post[] = [
     seo: { t: 'Как увеличить конверсию лендинга: 10 правок с цифрами', d: 'Что менять на лендинге, чтобы получать больше заявок за те же деньги: 10 правок с результатами тестов, нормальная конверсия по отраслям, порядок работ и тест.' } },
   { slug: '4-mosnyh-psihologiceskih-faktora-ispolzuya-kotorye-vy-budete-prodavat-v-internete-bolshe', svc: ['business-website-development', 'landing-page-development'], cta: [{ k: 'ai', at: 21, t: 'Проверьте на себе: спросите у консультанта, сколько стоит сайт для вашей компании. Ответит сразу, телефон не попросит.' }, { k: 'msg', at: -1, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно посмотрит его глазами клиента и назовёт, что исправить первым. Контакты не собираем, рассылок нет.' }], title: 'Психология продаж на сайте в 2027 году: 4 мотива, по которым клиент выбирает вас', card: 'Психология продаж на сайте', date: '2026-12-16', ill: 'psihologiya', rel: ['zavoevat_doverie_i_uvelichit_prodazhi_metod_kotoryj_ne_ispolzuyut_90_vashikh_konkurentov', '10-sovetov-kak-uvelicit-konversiu-lendinga'], body: psihologiya, author: 'Сергей Веснин',
     seo: { t: 'Психология продаж на сайте: 4 мотива клиента и тест', d: 'Почему клиент выбирает одну компанию из пяти похожих. Что написать на сайте под каждый из 4 мотивов, опыт Hyundai и Muji, тест, план на неделю и цены.' } },
+  { slug: 'kakim-dolzen-byt-korporativnyj-sajt-sajt-kompanii', svc: ['business-website-development'], cta: [{ k: 'ai', at: 23, t: 'Сколько страниц нужно вашей компании и сколько это стоит? Опишите бизнес онлайн-консультанту, он посчитает. Контакты не просим.' }, { k: 'msg', at: -1, t: 'Пришлите адрес сайта — Сергей Веснин бесплатно посмотрит его и скажет, что убрать, что добавить и с чего начать. Контакты не собираем, рассылок нет.' }], title: 'Каким должен быть корпоративный сайт в 2027 году: страницы, которые приводят клиентов', card: 'Каким должен быть корпоративный сайт', date: '2026-12-16', ill: 'korp-sajt', rel: ['42-smeta-na-razrabotku-korporativnogo-sajta', 'kak-napisat-texnicheskoe-zadanie-na-sozdanie-sajta'], body: korpSajt, author: 'Сергей Веснин',
+    seo: { t: 'Каким должен быть корпоративный сайт в 2027 году', d: 'Какие страницы нужны сайту компании, что поставить на главную и что убрать. Примеры «было — стало», результаты проверок, требования закона, тест и цены.' } },
 ];
 // CTA в посте (SEO2): одна фраза + кнопка. Не больше 2 на пост, разнесены по тексту, по смыслу (владелец, 11.12.2026). k: kp — КП за 2 минуты, msg — мессенджеры, ai — онлайн-консультант.
 // at — индекс блока body, после которого стоит CTA; -1 — в конце поста. t/b — замена текста и кнопки по умолчанию.
