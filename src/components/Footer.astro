@@ -4,6 +4,7 @@ import { pinned } from '../data/blog';
 import PostPrev from './PostPrev.astro';
 const posts = pinned();
 const year = new Date().getFullYear();
+const svc = [['Разработка корпоративного сайта', '/services/business-website-development'], ['Разработка интернет-магазина', '/services/e-commerce-website-development'], ['Программы на заказ', '/services/custom-software'], ['Контекстная реклама', '/services/paid-search']];
 const chats = [['чат telegram', SITE.telegram, 'click_telegram'], ['чат whatsapp', SITE.whatsapp, 'click_whatsapp'], ['чат max', SITE.max, 'click_max']];
 ---
 <footer class="ftr" id="contacts">
@@ -21,6 +22,7 @@ const chats = [['чат telegram', SITE.telegram, 'click_telegram'], ['чат wh
       <p>Читайте наш <a href="https://t.me/reconcept" target="_blank" rel="noopener">Telegram</a></p>
     </div>
       {posts.length > 0 && <nav class="ftr__blog" aria-label="Полезное"><p class="ftr__bh">Полезное</p><ul>{posts.map((p) => <li><PostPrev post={p} v="link" /></li>)}</ul><a class="ftr__ball" href="/blog">Все статьи</a></nav>}
+      <nav class="ftr__blog" aria-label="Услуги"><p class="ftr__bh">Услуги</p><ul>{svc.map(([t, h]) => <li><a class="pp pp--link" href={h}><span>{t}</span><i class="pp__arw" aria-hidden="true"></i></a></li>)}</ul><a class="ftr__ball" href="/services">Все услуги</a></nav>
     </div>
   </div>
   <div class="ftr__bottom">
