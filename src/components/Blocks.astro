@@ -81,12 +81,10 @@ document.querySelectorAll<HTMLDetailsElement>('.fq__i').forEach((d) => {
     a.onfinish = () => { a = undefined; if (close) d.open = false; };
   });
 });
-// Пилюли: случайная при первом заходе, при обновлении — другая; автосмена не чаще 3,5 с; пауза при наведении
+// Пилюли: случайная при первом заходе, при обновлении — другая; смена по клику
 document.querySelectorAll<HTMLElement>('.pt').forEach((w, n) => {
   const B = [...w.querySelectorAll<HTMLButtonElement>('.pt__b')], P = [...w.querySelectorAll<HTMLElement>('.pt__p')], K = `pt${location.pathname}${n}`;
-  let cur = 0, t0 = Date.now(), pause = false;
   const show = (i: number) => {
-    cur = i; t0 = Date.now();
     B.forEach((b, j) => { b.classList.toggle('is-on', j === i); b.setAttribute('aria-pressed', String(j === i)); });
     P.forEach((p, j) => p.classList.toggle('is-on', j === i));
     try { localStorage.setItem(K, String(i)); } catch {}
@@ -96,11 +94,6 @@ document.querySelectorAll<HTMLElement>('.pt').forEach((w, n) => {
   let s; do s = Math.floor(Math.random() * B.length); while (s === last && B.length > 1);
   show(s);
   B.forEach((b, i) => b.addEventListener('click', () => show(i)));
-  w.addEventListener('mouseenter', () => { pause = true; });
-  w.addEventListener('mouseleave', () => { pause = false; t0 = Date.now(); });
-  w.addEventListener('focusin', () => { pause = true; });
-  w.addEventListener('focusout', () => { pause = false; t0 = Date.now(); });
-  if (!rm.matches) setInterval(() => { if (!pause && !document.hidden && Date.now() - t0 >= 3500) show((cur + 1) % B.length); }, 250);
 });
 // Отзывы: стрелки листают на одну карточку, клик по тексту раскрывает его
 document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
@@ -180,7 +173,6 @@ document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
 .pt{display:flex;flex-direction:column;gap:60px}
 .pt__g{display:flex;gap:20px}
 .pt__g>*{flex:1;min-width:0}
-@media (min-width:960px){.pt__g{gap:60px}.pt__l{flex:none}.pt__x{flex:0 1 790px}}
 .pt__l{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .pt__b{padding:10px 24px;border:1px solid var(--line);border-radius:100px;background:none;color:var(--dark);font:inherit;font-size:18px;line-height:1.4;text-align:left;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
 .pt__b:hover,.pt__b.is-on{background:var(--dark);border-color:var(--dark);color:#fff}
@@ -188,6 +180,7 @@ document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
 .pt__p{grid-area:1/1;display:flex;flex-direction:column;gap:12px;transition:opacity .3s}
 .pt__p:not(.is-on){opacity:0;visibility:hidden}
 .pt__d{color:var(--dark)}
+@media (min-width:960px){.pt{gap:72px}.pt__g{gap:32px}.pt__l{flex-flow:row wrap;align-content:flex-start;gap:16px}.pt__b{padding:5px 16px;font-size:20px;font-weight:500}.pt__p{gap:10px}.pt__p .sx{font-size:18px;line-height:1.6}}
 /* карточки: лавандовые сеткой; kc--h — серые с номером, текст раскрывается при наведении (на тач-экранах открыт) */
 .kc{display:flex;flex-direction:column;gap:60px}
 .kc__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
