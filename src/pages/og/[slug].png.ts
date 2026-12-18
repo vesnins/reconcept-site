@@ -18,7 +18,7 @@ type P = { ttl: string; ill: string; meta: string };
 export const getStaticPaths = () => [
   ...POSTS.map((p) => ({ params: { slug: p.slug }, props: { ttl: p.card ?? p.title, ill: p.cover ?? p.ill, meta: `${p.author ?? 'Reconcept'} · ${ruDate(p.upd ?? p.date)}` } })),
   { params: { slug: AUTHOR.slug }, props: { ttl: AUTHOR.name, ill: AUTHOR.ill, meta: 'Автор блога' } },
-  { params: { slug: 'blog' }, props: { ttl: 'Блог Reconcept', ill: 'mentor', meta: 'Кодинг' } },
+  { params: { slug: 'blog' }, props: { ttl: 'Блог Reconcept', ill: 'mentor', meta: 'Сайты, SEO, кейсы' } },
 ];
 
 const el = (type: string, style: object, children?: unknown, src?: string) => ({ type, props: { style, children, ...(src && { src, width: H, height: H }) } });

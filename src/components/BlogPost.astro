@@ -1,6 +1,6 @@
 ---
 // Пост внутри окна (#post). На клиенте подменяется целиком из HTML страницы /blog/slug.
-import { AUTHOR, BLOG, POSTS, authorUrl, bySlug, ruDate, type Post } from '../data/blog';
+import { AUTHOR, POSTS, authorUrl, bySlug, ruDate, type Post } from '../data/blog';
 import Cta from './Cta.astro';
 import Wq from './Wq.astro';
 import { ill } from '../data/blog-ill';
@@ -16,7 +16,7 @@ const after = (i: number) => ctas.filter((c) => c.at === i);
 ---
 <article class="bp" id="post" data-s={post.slug} role="dialog" aria-modal="true" aria-labelledby="bp-h">
   <header class="bp__head">
-    <div><h1 id="bp-h">{post.title}</h1><span class="bl-tag">{BLOG.category}</span></div>
+    <div><h1 id="bp-h">{post.title}</h1><span class="bl-tag">{post.tag}</span></div>
     <a class="bp__x" href="/blog" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></a>
   </header>
   <div class="bl-ill bp__cover" set:html={ill(post.cover ?? post.ill)} />

@@ -1,6 +1,6 @@
 ---
 // Превью поста: w — широкая (иллюстрация слева), n — узкая (иллюстрация сверху).
-import { BLOG, type Post } from '../data/blog';
+import type { Post } from '../data/blog';
 import { ill } from '../data/blog-ill';
 interface Props { post: Post; k: 'w' | 'n'; h?: 'h2' | 'h3' }
 const { post, k, h: H = 'h2' } = Astro.props;
@@ -9,6 +9,6 @@ const { post, k, h: H = 'h2' } = Astro.props;
   <div class="bl-ill" set:html={ill(post.ill)} />
   <div class="bc__txt">
     <H class="bc__ttl">{post.card ?? post.title}</H>
-    <div class="bc__foot"><span class="bl-tag">{BLOG.category}</span><i class="bl-arw" aria-hidden="true"></i></div>
+    <div class="bc__foot"><span class="bl-tag">{post.tag}</span><i class="bl-arw" aria-hidden="true"></i></div>
   </div>
 </a>
