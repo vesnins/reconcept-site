@@ -20,8 +20,12 @@ const size = (r: number, c: number) => ((r % 2) ^ c ? 'n' : 'w') as 'w' | 'n';
 // Schema.org: лента — Blog со списком постов; пост — BlogPosting + хлебные крошки
 const u = (p = '') => `${SITE.url}/blog${p && `/${p}`}`, og = `/og/${post?.slug ?? 'blog'}.png`, dt = (d: string) => `${d}T10:00:00+03:00`;
 const org = { '@type': 'Organization', name: 'Reconcept', url: SITE.url, logo: `${SITE.url}/apple-touch-icon.png` };
+// FAQPage: абзацы «<b|strong>Вопрос</…> ответ» сразу после подзаголовка «Частые вопросы»
+const fqi = post ? post.body.findIndex((b) => 'h' in b && b.h === 'Частые вопросы') : -1, strip = (t: string) => t.replace(/<[^>]+>/g, '').trim();
+const faq = fqi < 0 ? [] : post!.body.slice(fqi + 1).filter((b, i, a) => !a.slice(0, i + 1).some((x) => 'h' in x)).map((b) => 'p' in b && b.p.match(/^<(b|strong)>([\s\S]+?)<\/\1>(?:<br>)?([\s\S]+)$/)).filter((m): m is RegExpMatchArray => !!m && !!m[3]);
 const ld = post ? [
   { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.seo?.d, image: SITE.url + og, datePublished: dt(post.date), dateModified: dt(post.upd ?? post.date), inLanguage: 'ru', articleSection: BLOG.category, url: u(post.slug), mainEntityOfPage: u(post.slug), isPartOf: { '@type': 'Blog', name: BLOG.title, url: u() }, author: post.author === AUTHOR.name ? { '@type': 'Person', '@id': `${SITE.url + authorUrl}#person`, name: AUTHOR.name, url: SITE.url + authorUrl } : { '@type': 'Organization', name: 'Reconcept', url: SITE.url }, publisher: org },
+  ...(faq.length > 1 ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((m) => ({ '@type': 'Question', name: strip(m[2]), acceptedAnswer: { '@type': 'Answer', text: strip(m[3]) } })) }] : []),
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Главная', `${SITE.url}/`], ['Блог', u()], [post.title, u(post.slug)]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
 ] : { '@context': 'https://schema.org', '@type': 'Blog', name: BLOG.title, description: BLOG.description, url: u(), inLanguage: 'ru', publisher: org, blogPost: POSTS.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: u(p.slug), datePublished: dt(p.date), image: `${SITE.url}/og/${p.slug}.png` })) };
 ---
