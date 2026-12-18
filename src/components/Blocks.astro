@@ -44,6 +44,7 @@ const arrow = '<i aria-hidden="true"></i>';
     </>}
     {b.k === 'cols' && <div class="sc">{b.html.map((h) => <p class="sx" set:html={h} />)}</div>}
     {b.k === 'feat' && <div class="sc sf"><h2 class="ct__h" set:html={b.h} /><ul class="sf__list">{b.items.map((t) => <li class="sx" set:html={t} />)}</ul></div>}
+    {b.k === 'price' && <div class="pc"><div class="pc__l"><h2 class="ct__h" set:html={b.h} /><p class="sx pc__t" set:html={b.html} /></div><div class="pc__c"><p class="pc__n">{b.name}</p><p class="pc__p"><b>{b.price}</b><span>· {b.term}</span></p><div class="pc__i"><span class="pc__tg">Входит</span><ul>{b.items.map((t) => <li>{t}</li>)}</ul></div><a class="pill pill--fill pc__btn" href="?chat=kp" data-chat-open data-goal="service_price_chat">{b.btn}<Fragment set:html={arrow} /></a></div></div>}
     {b.k === 'pills' && <div class="pt"><h2 class="ct__h" set:html={b.h} /><div class="pt__g"><div class="pt__l">{b.items.map(([t], i) => <button class:list={['pt__b', { 'is-on': !i }]} type="button" aria-pressed={i ? 'false' : 'true'}>{t}</button>)}</div><div class="pt__x">{b.items.map(([, a, d], i) => <div class:list={['pt__p', { 'is-on': !i }]}><p class="sx" set:html={a} /><p class="sx pt__d" set:html={d} /></div>)}</div></div></div>}
     {b.k === 'cards' && <div class:list={['kc', { 'kc--h': b.hover }]}><h2 class="ct__h" set:html={b.h} /><ul class="kc__list">{b.items.map(([t, d], i) => <li class="kc__i"><div class="kc__c">{b.hover && <span class="kc__n">{String(i + 1).padStart(2, '0')}</span>}<h3 class="kc__t" set:html={t} /><div class="kc__w"><div class="kc__o"><p class="kc__d" set:html={d} /></div></div></div></li>)}</ul></div>}
     {b.k === 'title' && <h2 class="ct__h" set:html={b.h} />}
@@ -158,6 +159,23 @@ document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
 .sx{color:#000;font-size:16px;line-height:1.8}
 .sf__list{flex-wrap:wrap;gap:40px 20px}
 .sf__list>li{width:calc(50% - 10px)}
+/* цена: тёмная карточка справа (по мотивам designjoy.co) */
+.pc{display:flex;gap:20px;align-items:flex-start}
+.pc>*{flex:1;min-width:0}
+.pc__l{display:flex;flex-direction:column;gap:30px}
+.pc__t a{text-decoration:underline}
+.pc__c{padding:50px;border-radius:20px;background:var(--dark);color:#fff}
+.pc__n{padding-bottom:20px;border-bottom:1px dashed var(--gray);font-size:30px;line-height:1.4}
+.pc__p{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 15px;margin:30px 0}
+.pc__p b{font-size:64px;line-height:1.1;font-weight:400}
+.pc__p span{color:var(--line);font-size:16px}
+.pc__i{position:relative;margin-bottom:40px;padding:36px 30px 26px;border:1px solid #3a2f55;border-radius:20px}
+.pc__tg{position:absolute;top:-13px;left:24px;padding:2px 12px;border:1px solid #3a2f55;border-radius:8px;background:var(--dark);color:var(--line);font-size:14px}
+.pc__i ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.pc__i li{display:flex;gap:10px;font-size:16px;line-height:1.5}
+.pc__i li:before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--line)}
+.pc__btn i{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.pc__btn:hover i{transform:rotate(45deg)}
 /* пилюли-переключатели: слева кнопки, справа текст выбранной */
 .pt{display:flex;flex-direction:column;gap:60px}
 .pt__g{display:flex;gap:20px}
@@ -280,6 +298,12 @@ document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
   .sh__btn{align-self:stretch}
   .sc,.sf__list{flex-direction:column;gap:20px}
   .sf__list>li{width:auto}
+  .pc{flex-direction:column;gap:30px}
+  .pc__c{padding:30px 20px}
+  .pc__p b{font-size:44px}
+  .pc__i{padding:30px 20px 20px}
+  .pc__btn{display:flex}
+  .pc__i ul{grid-template-columns:1fr}
   .pt{gap:30px}
   .pt__g{flex-direction:column}
   .pt__l{flex-direction:row;flex-wrap:wrap;gap:8px}

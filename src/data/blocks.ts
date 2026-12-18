@@ -25,6 +25,8 @@ export type Block =
   | B<{ k: 'cards'; h: string; items: [string, string][]; hover?: true }>
   // пилюли-переключатели [пилюля, строка, пояснение]: автосмена 3,5 с, случайная при заходе, другая при обновлении
   | B<{ k: 'pills'; h: string; items: [string, string, string][] }>
+  // цена: слева заголовок и текст, справа тёмная карточка (название, цена, срок, «Входит», кнопка в онлайн-консультант)
+  | B<{ k: 'price'; h: string; html: string; name: string; price: string; term: string; items: string[]; btn: string }>
   | B<{ k: 'title'; h: string }>
   | B<{ k: 'store'; cards: Card[] }>
   | B<{ k: 'reviews' }>
