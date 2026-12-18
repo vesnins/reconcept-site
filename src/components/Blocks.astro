@@ -180,6 +180,7 @@ document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
 .pt{display:flex;flex-direction:column;gap:60px}
 .pt__g{display:flex;gap:20px}
 .pt__g>*{flex:1;min-width:0}
+@media (min-width:960px){.pt__g{gap:60px}.pt__l{flex:none}.pt__x{flex:0 1 790px}}
 .pt__l{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .pt__b{padding:10px 24px;border:1px solid var(--line);border-radius:100px;background:none;color:var(--dark);font:inherit;font-size:18px;line-height:1.4;text-align:left;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
 .pt__b:hover,.pt__b.is-on{background:var(--dark);border-color:var(--dark);color:#fff}
