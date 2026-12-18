@@ -8,8 +8,13 @@ import { SITE } from '../../lib/site';
 export const getStaticPaths = () => Object.entries(servicePages).map(([slug, page]) => ({ params: { slug }, props: { page } }));
 const { page } = Astro.props as { page: Page };
 const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Главная', `${SITE.url}/`], ['Услуги', `${SITE.url}/services`], [page.title.split(/ — |: /)[0], `${SITE.url}/services/${Astro.params.slug}`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
+const name = page.title.split(/ — |: /)[0];
+const strip = (h: string) => h.replace(/<[^>]+>/g, '');
+const faq = page.blocks.find((b) => b.k === 'faq');
+const svc = { '@context': 'https://schema.org', '@type': 'Service', name, description: page.description, url: `${SITE.url}/services/${Astro.params.slug}`, provider: { '@type': 'Organization', name: SITE.name, url: SITE.url, address: { '@type': 'PostalAddress', addressLocality: 'Волгоград', streetAddress: 'ул. Двинская, 18', addressCountry: 'RU' } }, ...(page.area && { areaServed: { '@type': 'City', name: page.area } }) };
+const fq = faq?.k === 'faq' && { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.items.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) };
 ---
 <Base title={page.title} description={page.description}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(fq ? [ld, svc, fq] : [ld, svc])} />
   <Blocks blocks={page.blocks} title={page.title} />
 </Base>

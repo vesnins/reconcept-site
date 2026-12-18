@@ -32,4 +32,5 @@ export type Block =
   | B<{ k: 'reviews' }>
   | { k: 'steps'; items: Step[]; cta?: boolean }
   | { k: 'faq'; items: [string, string][] };
-export interface Page { title: string; description: string; blocks: Block[] }
+// area — город услуги: в разметку Service (areaServed).
+export interface Page { title: string; description: string; area?: string; blocks: Block[] }
