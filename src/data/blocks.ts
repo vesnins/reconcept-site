@@ -23,6 +23,8 @@ export type Block =
   | B<{ k: 'feat'; h: string; items: string[] }>
   // карточки [заголовок, текст]: лавандовые сеткой; hover — серые с номером, текст раскрывается при наведении
   | B<{ k: 'cards'; h: string; items: [string, string][]; hover?: true }>
+  // пилюли-переключатели [пилюля, строка, пояснение]: автосмена 3,5 с, случайная при заходе, другая при обновлении
+  | B<{ k: 'pills'; h: string; items: [string, string, string][] }>
   | B<{ k: 'title'; h: string }>
   | B<{ k: 'store'; cards: Card[] }>
   | B<{ k: 'reviews' }>

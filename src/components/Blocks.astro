@@ -44,6 +44,7 @@ const arrow = '<i aria-hidden="true"></i>';
     </>}
     {b.k === 'cols' && <div class="sc">{b.html.map((h) => <p class="sx" set:html={h} />)}</div>}
     {b.k === 'feat' && <div class="sc sf"><h2 class="ct__h" set:html={b.h} /><ul class="sf__list">{b.items.map((t) => <li class="sx" set:html={t} />)}</ul></div>}
+    {b.k === 'pills' && <div class="pt"><h2 class="ct__h" set:html={b.h} /><div class="pt__g"><div class="pt__l">{b.items.map(([t], i) => <button class:list={['pt__b', { 'is-on': !i }]} type="button" aria-pressed={i ? 'false' : 'true'}>{t}</button>)}</div><div class="pt__x">{b.items.map(([, a, d], i) => <div class:list={['pt__p', { 'is-on': !i }]}><p class="sx" set:html={a} /><p class="sx pt__d" set:html={d} /></div>)}</div></div></div>}
     {b.k === 'cards' && <div class:list={['kc', { 'kc--h': b.hover }]}><h2 class="ct__h" set:html={b.h} /><ul class="kc__list">{b.items.map(([t, d], i) => <li class="kc__i"><div class="kc__c">{b.hover && <span class="kc__n">{String(i + 1).padStart(2, '0')}</span>}<h3 class="kc__t" set:html={t} /><div class="kc__w"><div class="kc__o"><p class="kc__d" set:html={d} /></div></div></div></li>)}</ul></div>}
     {b.k === 'title' && <h2 class="ct__h" set:html={b.h} />}
     {b.k === 'store' && <div class="st">{b.cards.map((c) => { const img = pic(c.img); const Tag = c.href ? 'a' : 'div'; return (
@@ -78,6 +79,27 @@ document.querySelectorAll<HTMLDetailsElement>('.fq__i').forEach((d) => {
     a = w.animate({ height: [`${from}px`, `${close ? 0 : w.scrollHeight}px`] }, { duration: 500, easing: 'ease' });
     a.onfinish = () => { a = undefined; if (close) d.open = false; };
   });
+});
+// Пилюли: случайная при первом заходе, при обновлении — другая; автосмена не чаще 3,5 с; пауза при наведении
+document.querySelectorAll<HTMLElement>('.pt').forEach((w, n) => {
+  const B = [...w.querySelectorAll<HTMLButtonElement>('.pt__b')], P = [...w.querySelectorAll<HTMLElement>('.pt__p')], K = `pt${location.pathname}${n}`;
+  let cur = 0, t0 = Date.now(), pause = false;
+  const show = (i: number) => {
+    cur = i; t0 = Date.now();
+    B.forEach((b, j) => { b.classList.toggle('is-on', j === i); b.setAttribute('aria-pressed', String(j === i)); });
+    P.forEach((p, j) => p.classList.toggle('is-on', j === i));
+    try { localStorage.setItem(K, String(i)); } catch {}
+  };
+  let last = -1;
+  try { const v = localStorage.getItem(K); if (v !== null) last = +v; } catch {}
+  let s; do s = Math.floor(Math.random() * B.length); while (s === last && B.length > 1);
+  show(s);
+  B.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  w.addEventListener('mouseenter', () => { pause = true; });
+  w.addEventListener('mouseleave', () => { pause = false; t0 = Date.now(); });
+  w.addEventListener('focusin', () => { pause = true; });
+  w.addEventListener('focusout', () => { pause = false; t0 = Date.now(); });
+  if (!rm.matches) setInterval(() => { if (!pause && !document.hidden && Date.now() - t0 >= 3500) show((cur + 1) % B.length); }, 250);
 });
 // Отзывы: стрелки листают на одну карточку, клик по тексту раскрывает его
 document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
@@ -136,6 +158,17 @@ document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
 .sx{color:#000;font-size:16px;line-height:1.8}
 .sf__list{flex-wrap:wrap;gap:40px 20px}
 .sf__list>li{width:calc(50% - 10px)}
+/* пилюли-переключатели: слева кнопки, справа текст выбранной */
+.pt{display:flex;flex-direction:column;gap:60px}
+.pt__g{display:flex;gap:20px}
+.pt__g>*{flex:1;min-width:0}
+.pt__l{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.pt__b{padding:10px 24px;border:1px solid var(--line);border-radius:100px;background:none;color:var(--dark);font:inherit;font-size:18px;line-height:1.4;text-align:left;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
+.pt__b:hover,.pt__b.is-on{background:var(--dark);border-color:var(--dark);color:#fff}
+.pt__x{display:grid}
+.pt__p{grid-area:1/1;display:flex;flex-direction:column;gap:12px;transition:opacity .3s}
+.pt__p:not(.is-on){opacity:0;visibility:hidden}
+.pt__d{color:var(--dark)}
 /* карточки: лавандовые сеткой; kc--h — серые с номером, текст раскрывается при наведении (на тач-экранах открыт) */
 .kc{display:flex;flex-direction:column;gap:60px}
 .kc__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -247,6 +280,10 @@ document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
   .sh__btn{align-self:stretch}
   .sc,.sf__list{flex-direction:column;gap:20px}
   .sf__list>li{width:auto}
+  .pt{gap:30px}
+  .pt__g{flex-direction:column}
+  .pt__l{flex-direction:row;flex-wrap:wrap;gap:8px}
+  .pt__b{padding:8px 16px;font-size:16px}
   .st{grid-template-columns:1fr}
   .kc{gap:30px}
   .kc__list{grid-template-columns:1fr}
