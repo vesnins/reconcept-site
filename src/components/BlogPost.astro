@@ -8,7 +8,8 @@ import BlogCard from './BlogCard.astro';
 interface Props { post: Post }
 const { post } = Astro.props;
 const words = JSON.stringify(post.body).replace(/<[^>]+>/g, ' ').split(/\s+/).length;
-const rel = [...post.rel, ...POSTS.map((p) => p.slug).filter((s) => s !== post.slug && !post.rel.includes(s))].map((s) => bySlug[s]);
+// «Раз вы уже здесь»: 6 карточек — сначала rel, затем тот же тег, затем остальные (перелинковка, SEO11)
+const rel = [...new Set([...post.rel, ...POSTS.filter((p) => p.tag === post.tag).map((p) => p.slug), ...POSTS.map((p) => p.slug)])].filter((s) => s !== post.slug).slice(0, 6).map((s) => bySlug[s]);
 // CTA: из поста; по умолчанию — мессенджеры перед средним подзаголовком и консультант в конце
 const hs = post.body.flatMap((b, i) => 'h' in b ? [i] : []);
 const ctas = post.cta ?? [...(hs.length > 2 ? [{ k: 'msg' as const, at: hs[Math.floor(hs.length / 2)] - 1 }] : []), { k: 'ai' as const, at: -1 }];

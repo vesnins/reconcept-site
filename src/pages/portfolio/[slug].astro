@@ -2,11 +2,46 @@
 import Base from '../../layouts/Base.astro';
 import Blocks from '../../components/Blocks.astro';
 import { casePages } from '../../data/case-pages';
-import type { Page } from '../../data/blocks';
+import type { Block, Card, Page } from '../../data/blocks';
+import { SITE } from '../../lib/site';
 
 export const getStaticPaths = () => Object.entries(casePages).map(([slug, page]) => ({ params: { slug }, props: { page } }));
 const { page } = Astro.props as { page: Page };
+const slug = Astro.params.slug!;
+// Перелинковка (SEO11): услуга кейса + 2 похожих проекта + контакты
+const S = { b: ['business-website-development', 'Разработка сайтов для бизнеса'], l: ['landing-page-development', 'Разработка лендингов'], e: ['e-commerce-website-development', 'Разработка интернет-магазинов'] } as const;
+const C: Record<string, Card> = {
+  'e-commerce-website-development-freeul': { t: 'Freeul', d: 'Интернет-магазин БАДов', img: 'svc/freeul' },
+  'website-development-cvetkova': { t: 'Цветкова', d: 'Бренд, интернет-магазин, студия текстиля', img: 'svc/cvetkova' },
+  'website-development-orway': { t: 'Orway', d: 'Сайт-презентация стартапа из Турина', img: 'svc/orway' },
+  'landing-page-development-filmoza': { t: 'Filmoza', d: 'Лендинг для продажи курсов', img: 'svc/filmoza' },
+  'ux-ui-design-neuro-semantic': { t: 'Нейросемантика', d: 'Дизайн интерфейса стартапа', img: 'neuro-semantic/01' },
+  'ux-ui-design-webdesign-and-frontend-development-ai-startup-kpmi': { t: 'KPMI', d: 'Дизайн интерфейса ИИ-стартапа', img: 'kpmi/01' },
+  'website-development-mr-biathlon-aleksander-tikhonov': { t: 'Александр Тихонов', d: 'Сайт 4-кратного олимпийского чемпиона', img: 'svc/tikhonov' },
+  'custom-website-development-replatforms': { t: 'RePlatforms', d: 'Сайт платформы на своём коде', img: 'replatforms' },
+  'landing-page-development-babochka': { t: 'Бабочка', d: 'Лендинг интерьерной студии премиум-класса', img: 'svc/babochka' },
+  'corporate-website-development-uk-property-advisors-ltd': { t: 'UK Property Advisors', d: 'Сайт агентства недвижимости', img: 'uk-property-advisors' },
+};
+const R: Record<string, [keyof typeof S, string, string]> = {
+  'e-commerce-website-development-freeul': ['e', 'website-development-cvetkova', 'landing-page-development-babochka'],
+  'website-development-cvetkova': ['b', 'e-commerce-website-development-freeul', 'website-development-mr-biathlon-aleksander-tikhonov'],
+  'website-development-orway': ['b', 'website-development-mr-biathlon-aleksander-tikhonov', 'custom-website-development-replatforms'],
+  'landing-page-development-filmoza': ['l', 'landing-page-development-babochka', 'website-development-orway'],
+  'ux-ui-design-neuro-semantic': ['b', 'ux-ui-design-webdesign-and-frontend-development-ai-startup-kpmi', 'custom-website-development-replatforms'],
+  'ux-ui-design-webdesign-and-frontend-development-ai-startup-kpmi': ['b', 'ux-ui-design-neuro-semantic', 'website-development-orway'],
+  'website-development-mr-biathlon-aleksander-tikhonov': ['b', 'website-development-cvetkova', 'website-development-orway'],
+  'custom-website-development-replatforms': ['b', 'ux-ui-design-webdesign-and-frontend-development-ai-startup-kpmi', 'corporate-website-development-uk-property-advisors-ltd'],
+  'landing-page-development-babochka': ['l', 'landing-page-development-filmoza', 'website-development-cvetkova'],
+  'corporate-website-development-uk-property-advisors-ltd': ['b', 'custom-website-development-replatforms', 'website-development-orway'],
+};
+const r = R[slug];
+const more: Block[] = r ? [
+  { k: 'text', h: 'Услуга и похожие проекты', html: `Проект сделан в рамках услуги «<a href="/services/${S[r[0]][0]}">${S[r[0]][1]}</a>». Нужен похожий результат — <a href="/contacts">обсудим задачу</a>.`, pad: [120, 60, 90, 30] },
+  { k: 'store', cards: [r[1], r[2]].map((s) => ({ ...C[s], href: `/portfolio/${s}` })), pad: [0, 120, 0, 90] },
+] : [];
+const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Главная', `${SITE.url}/`], [page.title, `${SITE.url}/portfolio/${slug}`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
 ---
 <Base title={page.title} description={page.description}>
-  <Blocks blocks={page.blocks} title={page.title} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Blocks blocks={[...page.blocks, ...more]} title={page.title} />
 </Base>
