@@ -21,6 +21,8 @@ export type Block =
   | B<{ k: 'hero'; h: string; price?: string; nobtn?: true }>
   | B<{ k: 'cols'; html: string[] }>
   | B<{ k: 'feat'; h: string; items: string[] }>
+  // карточки [заголовок, текст]: лавандовые сеткой; hover — серые с номером, текст раскрывается при наведении
+  | B<{ k: 'cards'; h: string; items: [string, string][]; hover?: true }>
   | B<{ k: 'title'; h: string }>
   | B<{ k: 'store'; cards: Card[] }>
   | B<{ k: 'reviews' }>

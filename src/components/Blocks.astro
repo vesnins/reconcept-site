@@ -44,6 +44,7 @@ const arrow = '<i aria-hidden="true"></i>';
     </>}
     {b.k === 'cols' && <div class="sc">{b.html.map((h) => <p class="sx" set:html={h} />)}</div>}
     {b.k === 'feat' && <div class="sc sf"><h2 class="ct__h" set:html={b.h} /><ul class="sf__list">{b.items.map((t) => <li class="sx" set:html={t} />)}</ul></div>}
+    {b.k === 'cards' && <div class:list={['kc', { 'kc--h': b.hover }]}><h2 class="ct__h" set:html={b.h} /><ul class="kc__list">{b.items.map(([t, d], i) => <li class="kc__i"><div class="kc__c">{b.hover && <span class="kc__n">{String(i + 1).padStart(2, '0')}</span>}<h3 class="kc__t" set:html={t} /><div class="kc__w"><div class="kc__o"><p class="kc__d" set:html={d} /></div></div></div></li>)}</ul></div>}
     {b.k === 'title' && <h2 class="ct__h" set:html={b.h} />}
     {b.k === 'store' && <div class="st">{b.cards.map((c) => { const img = pic(c.img); const Tag = c.href ? 'a' : 'div'; return (
       <Tag class="st__card" href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined}>
@@ -135,6 +136,28 @@ document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
 .sx{color:#000;font-size:16px;line-height:1.8}
 .sf__list{flex-wrap:wrap;gap:40px 20px}
 .sf__list>li{width:calc(50% - 10px)}
+/* карточки: лавандовые сеткой; kc--h — серые с номером, текст раскрывается при наведении (на тач-экранах открыт) */
+.kc{display:flex;flex-direction:column;gap:60px}
+.kc__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.kc__c{box-sizing:border-box;height:100%;padding:40px;border-radius:20px;background:#ececfe;color:var(--dark)}
+.kc__t{font-size:30px;line-height:1.4;font-weight:400}
+.kc__w{display:grid;grid-template-rows:1fr}
+.kc__o{min-height:0;overflow:hidden}
+.kc__d{padding-top:10px;font-size:16px;line-height:1.8}
+.kc__d a{text-decoration:underline}
+.kc--h .kc__c{display:flex;flex-direction:column;padding:30px;background:#ebebeb;color:#000}
+.kc__n{color:var(--gray);font-size:16px;line-height:1.8}
+.kc--h .kc__t{margin-top:auto;padding-top:40px;font-size:24px}
+.kc--h .kc__d{color:var(--dark)}
+@media (hover:hover) and (min-width:960px){
+  .kc--h .kc__i{position:relative;height:200px}
+  .kc--h .kc__c{position:absolute;inset:0 0 auto;height:auto;min-height:100%;transition:z-index 0s .4s}
+  .kc--h .kc__w{grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+  .kc--h .kc__i:hover .kc__c,.kc--h .kc__i:focus-within .kc__c{z-index:1;transition-delay:0s}
+  .kc--h .kc__i:hover .kc__w,.kc--h .kc__i:focus-within .kc__w{grid-template-rows:1fr}
+}
+@media (hover:hover) and (min-width:1680px){.kc--h .kc__list{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.kc__c,.kc__w{transition:none!important}}
 /* карточки проектов (Tilda T786) */
 .st{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .st__card{display:flex;flex-direction:column}
@@ -225,6 +248,11 @@ document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
   .sc,.sf__list{flex-direction:column;gap:20px}
   .sf__list>li{width:auto}
   .st{grid-template-columns:1fr}
+  .kc{gap:30px}
+  .kc__list{grid-template-columns:1fr}
+  .kc__c,.kc--h .kc__c{padding:20px}
+  .kc__t,.kc--h .kc__t{font-size:24px}
+  .kc--h .kc__t{padding-top:20px}
   .rv__card{padding:20px}
   .rv__btn{display:none}
   .ps{--W:640px}
