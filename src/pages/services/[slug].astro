@@ -3,10 +3,13 @@ import Base from '../../layouts/Base.astro';
 import Blocks from '../../components/Blocks.astro';
 import { servicePages } from '../../data/service-pages';
 import type { Page } from '../../data/blocks';
+import { SITE } from '../../lib/site';
 
 export const getStaticPaths = () => Object.entries(servicePages).map(([slug, page]) => ({ params: { slug }, props: { page } }));
 const { page } = Astro.props as { page: Page };
+const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Главная', `${SITE.url}/`], ['Услуги', `${SITE.url}/services`], [page.title.split(/ — |: /)[0], `${SITE.url}/services/${Astro.params.slug}`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
 ---
 <Base title={page.title} description={page.description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <Blocks blocks={page.blocks} title={page.title} />
 </Base>

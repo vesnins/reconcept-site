@@ -34,7 +34,7 @@ export const servicePages: Record<string, Page> = {
         ['Быстрая загрузка', 'Сайт быстро открывается на телефоне — Google и Яндекс ранжируют такие сайты выше.'],
         ['Без программиста', 'Сотрудники сами меняют тексты, цены и акции.'],
       ], pad: [120, 0, 90, 0] },
-      { k: 'title', h: 'Проекты', pad: [90, 60] },
+      { k: 'title', h: 'Примеры сайтов компаний', pad: [90, 60] },
       { k: 'store', cards: [
         { t: 'Enli', d: 'Сайт мебельной фабрики', img: 'svc/enli', href: 'https://enlimsk.ru/', ext: true },
         { t: 'Цветкова', d: 'Бренд, интернет-магазин, студия текстиля', img: 'svc/cvetkova', href: '/portfolio/website-development-cvetkova' },
