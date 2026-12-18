@@ -6,8 +6,8 @@ import { authorUrl } from '../../data/blog';
 import '../../styles/sw.css';
 
 const url = `${SITE.url}/services/custom-software`;
-const title = 'Разработка программного обеспечения на заказ — Reconcept';
-const description = 'Разработка ПО на заказ: CRM и учёт под ваш процесс, личные кабинеты, интеграции с 1С. От 120 000 ₽, код и данные ваши, сервер в России.';
+const title = 'Разработка программ на заказ под ключ — цена от 120 000 ₽';
+const description = 'Разработка программ и ПО на заказ под ключ: CRM, учёт, личные кабинеты, интеграции с 1С. От 120 000 ₽, первая версия от 4 недель, код и данные ваши.';
 const TG = SITE.telegram, MX = SITE.max, WA = SITE.whatsapp, ML = `mailto:${SITE.email}`;
 
 const ar = '<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg>';
@@ -79,6 +79,8 @@ const faq = [
   ['Что будет, если вы перестанете работать над проектом?', 'Код хранится в вашем репозитории и описан в документации. Продолжить сможет любой разработчик.'],
   ['Где хранятся данные?', 'На сервере в России: вашем или арендованном у российского провайдера. Обработка персональных данных — по 152-ФЗ.'],
   ['Можно связать систему с 1С?', 'Да. Обмен с 1С, банками, маркетплейсами, сайтом и мессенджерами — одна из самых частых задач.'],
+  ['Вы делаете программы под ключ?', 'Да. Разбор процесса, техническое задание, прототип экранов, разработка, перенос данных, обучение сотрудников и поддержка — всё в одних руках.'],
+  ['На чём пишете программы?', 'TypeScript и Node.js, Python, PostgreSQL, React. Стек подбираю под задачу, без переплаты за лишнюю сложность.'],
   ['Перенесёте данные из Excel и старой программы?', 'Да, перенос данных входит в запуск.'],
   ['Как проходит оплата?', 'По договору с ИП, по этапам. Каждый этап — с фиксированной ценой и сроком.'],
 ];
@@ -97,9 +99,9 @@ const ld = [
   { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Reconcept — разработка ПО', url, description,
     areaServed: { '@type': 'Country', name: 'Россия' }, sameAs: [TG], email: SITE.email,
     founder: { '@type': 'Person', name: 'Сергей Веснин', url: `${SITE.url}${authorUrl}` },
-    priceRange: 'от 120 000 ₽', serviceType: ['Разработка программного обеспечения на заказ', 'Разработка CRM', 'Разработка личного кабинета', 'Автоматизация бизнеса', 'Интеграция с 1С'],
+    priceRange: 'от 120 000 ₽', serviceType: ['Разработка программ на заказ', 'Разработка программного обеспечения на заказ', 'Разработка CRM', 'Разработка личного кабинета', 'Автоматизация бизнеса', 'Интеграция с 1С'],
     makesOffer: plans.map(([n, p]) => ({ '@type': 'Offer', name: n, priceSpecification: { '@type': 'PriceSpecification', minPrice: p.replace(/\s/g, ''), priceCurrency: 'RUB' } })) },
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Главная', '/'], ['Услуги', '/services'], ['Разработка ПО', '/services/custom-software']].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE.url}${u}` })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Главная', '/'], ['Услуги', '/services'], ['Программы на заказ', '/services/custom-software']].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE.url}${u}` })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
@@ -122,8 +124,8 @@ const ld = [
         <i class="cn cn--tl" aria-hidden="true"></i>
         <div class="hero-l"><div>
           <p class="lb hero-k"><Fragment set:html={ar} />Разработка ПО на заказ</p>
-          <h1 class="h1">Разработка программ для бизнеса <em>вместо Excel и ручной работы</em></h1>
-          <p class="hero-sub">CRM, учёт, личные кабинеты и внутренние системы под ваш процесс. Пишу код сам, код и данные — ваши, сервер в России.</p>
+          <h1 class="h1">Разработка программ на заказ <em>вместо Excel и ручной работы</em></h1>
+          <p class="hero-sub">CRM, учёт, личные кабинеты и внутренние системы под ваш процесс — под ключ, от разбора до запуска. Пишу код сам, код и данные — ваши, сервер в России.</p>
           <div class="btns">
             <a class="btn" href={TG} target="_blank" rel="noopener" data-goal="click_telegram">Написать в Telegram <Fragment set:html={ar} /></a>
             <a class="btn btn--o" href={MX} target="_blank" rel="noopener" data-goal="click_max">Написать в MAX <Fragment set:html={ar} /></a>
