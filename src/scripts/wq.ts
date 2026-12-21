@@ -2,7 +2,7 @@
 type A = Record<string, string>;
 const S = new WeakMap<HTMLElement, A>();
 const sum = (a: A) => Object.values(a).reduce((s, v) => s + +v, 0);
-// Итог по ключу теста: zachem, lend, stat, kont, klas, lmif, mag, mnl, zap, ind, opt, srok, plat, redz, redk, korp, dov, lid, exp, tz, sell, conv, mot, firm, aic — по правилам, seo и dom — сумма баллов (9 в seo — нарушение в Вебмастере).
+// Итог по ключу теста: zachem, lend, stat, kont, klas, lmif, mag, mnl, zap, ind, opt, srok, prom, plat, redz, redk, korp, dov, lid, exp, tz, sell, conv, mot, firm, aic — по правилам, seo и dom — сумма баллов (9 в seo — нарушение в Вебмастере).
 const P: Record<string, (a: A) => string> = {
   zachem: (a) => a.act === 'cab' ? 'svc'
     : a.act === 'pay' || a.prod === 'many' ? 'shop'
@@ -22,6 +22,7 @@ const P: Record<string, (a: A) => string> = {
   mnl: (a) => a.now === 'low' ? 'fix' : a.svc === 'many' ? 'big' : a.svc === 'few' ? 'set' : a.aud === 'two' || a.geo === 'diff' ? 'var' : 'one',
   ind: (a) => a.gsc === 'no' ? 'setup' : a.chg === 'yes' && a.traf === 'drop' ? 'move' : a.svc !== 'all' && a.txt === 'tpl' ? 'qual' : a.svc !== 'all' ? 'tech' : 'ok',
   opt: (a) => a.wait === 'now' ? 'ads' : a.site !== 'ok' ? 'base' : a.acc === 'no' || a.seo === 'ctr' ? 'audit' : a.seo === 'none' ? 'plan' : 'grow',
+  prom: (a) => a.wait === 'now' ? 'ads' : a.site === 'none' ? 'base' : a.srch === 'dk' ? 'count' : a.site === 'pdf' ? 'spec' : a.srch === 'brand' ? 'plan' : a.obj === 'no' ? 'proof' : a.srch === 'lead' ? 'grow' : 'plan',
   srok: (a) => a.wait === 'now' ? 'ads' : a.site !== 'ok' ? 'base' : a.seo === 'ctr' ? 'audit' : a.seo === 'self' ? 'grow' : a.age === 'new' ? 'new' : 'plan',
   redz: (a) => a.plat === 'foreign' ? 'move' : a.prob === 'traf' ? 'ads' : a.age === 'old' || a.mob === 'hard' ? 'full' : a.prob === 'grow' || a.mob === 'dk' ? 'audit' : 'fix',
   redk: (a) => a.plat === 'foreign' ? 'move' : a.age === 'old' ? (a.traf === 'seo' ? 'safe' : 'full') : a.traf === 'low' ? 'struct' : a.lead === 'ok' ? 'audit' : 'part',
