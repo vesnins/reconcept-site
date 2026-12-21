@@ -1,4 +1,4 @@
-// Cookie-согласие и Яндекс Метрика: счётчик грузится только после «Принять».
+// Яндекс Метрика грузится всегда; плашка cookie показывается, пока не нажали «ок».
 declare global {
   interface Window { ym?: (...a: unknown[]) => void; goal: (name: string) => void; hit: (url: string, title: string, referer: string) => void }
 }
@@ -25,15 +25,13 @@ window.goal = (name: string) => { if (loaded && window.ym) window.ym(id, 'reachG
 // Просмотр страницы без перезагрузки (блог: пост открывается через history.pushState)
 window.hit = (url, title, referer) => { if (loaded && window.ym) window.ym(id, 'hit', url, { title, referer }); };
 
-// Метрика включается только после «ок»; до этого плашка показывается на каждой странице.
+loadMetrika();
 let ok = false;
 try { ok = localStorage.getItem(KEY) === 'yes'; } catch {}
-if (ok) loadMetrika();
-else banner.hidden = false;
+if (!ok) banner.hidden = false;
 document.getElementById('ck-yes')!.addEventListener('click', () => {
   banner.hidden = true;
   try { localStorage.setItem(KEY, 'yes'); } catch {}
-  loadMetrika();
 });
 
 // Цели на кнопки и ссылки с data-goal

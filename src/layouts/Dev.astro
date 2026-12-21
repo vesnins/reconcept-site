@@ -39,7 +39,7 @@ const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), SIT
 </head>
 <body data-ym={import.meta.env.PUBLIC_YM_ID ?? ''}>
   <slot />
-  <div class="cookie" id="cookie" role="region" aria-label="Файлы cookie" hidden><p>Сайт использует cookie и Яндекс Метрику, чтобы становиться удобнее. <a href="/privacy">Подробнее</a></p><button type="button" id="ck-yes">ок</button></div>
+  <div class="cookie" id="cookie" role="region" aria-label="Файлы cookie" hidden><p>Сайт использует cookie и Яндекс Метрику, чтобы становиться удобнее. Оставаясь на сайте, вы соглашаетесь с этим. <a href="/privacy">Подробнее</a></p><button type="button" id="ck-yes">ок</button></div>
   <slot name="after" />
   <script src="../scripts/site.ts"></script>
 </body>
