@@ -11,7 +11,7 @@ const msg: [string, string, string][] = [['Telegram', SITE.telegram, 'click_tele
   <p class="ct__p">{d.t}</p>
   <div class="ct__b">
     {c.k === 'kp' && <a class="ct__btn" href="/kp/new" data-goal="blog_cta_kp">{d.b}<Fragment set:html={A} /></a>}
-    {c.k === 'ai' && <a class="ct__btn" href="?chat=kp" data-chat-open data-goal="blog_cta_ai">{d.b}<Fragment set:html={A} /></a>}
+    {c.k === 'ai' && <a class="ct__btn" href="#chat" data-chat-open data-goal="blog_cta_ai">{d.b}<Fragment set:html={A} /></a>}
     {c.k === 'msg' && msg.map(([t, u, g]) => <a class="ct__btn" href={u} target="_blank" rel="noopener" data-goal={g}>{t}<Fragment set:html={A} /></a>)}
   </div>
 </aside>

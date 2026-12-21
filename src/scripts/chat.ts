@@ -243,13 +243,14 @@ function invite() {
 }
 let last2 = -60;
 // Ссылка для рекламы и рассылок: любая страница с ?chat=kp (короткая — reconcept.ru/kp/chat) — чат открыт, робот считает КП
-const u0 = new URL(location.href), q0 = u0.searchParams.get('chat');
-if (q0 === 'kp' && !KP) {
-  u0.searchParams.delete('chat'); history.replaceState(history.state, '', u0.pathname + u0.search + u0.hash); // utm и yclid остаются
+const u0 = new URL(location.href), q0 = u0.searchParams.get('chat'), hc = u0.hash === '#chat'; // #chat — запасной путь кнопок, если чат ещё не загружен (фрагмент не индексируется)
+if ((q0 === 'kp' || hc) && !KP) {
+  u0.searchParams.delete('chat'); if (hc) u0.hash = ''; history.replaceState(history.state, '', u0.pathname + u0.search + u0.hash); // utm и yclid остаются
   ss('chat-tip', '1'); ready = shown = true; root.classList.add('cw--in');
-  if (!s.sid) { via = 'link'; if (!soft) greet(HI_CALC, CALC); }
+  const t = hc ? 'cta' : 'link';
+  if (!s.sid) { via = t; if (!soft) greet(HI_CALC, CALC); }
   if (ck && !ck.hidden) box.style.zIndex = '101'; // поверх cookie-плашки
-  ev('tip:link'); ev('tipo:link'); window.goal?.('chat_link');
+  ev(`tip:${t}`); ev(`tipo:${t}`); if (!hc) window.goal?.('chat_link');
   toggle(true);
 }
 if (!KP && !s.sid && !ss('chat-tip')) {
@@ -262,7 +263,7 @@ const onScroll = () => { if (scrollY > (document.documentElement.scrollHeight - 
 if (ready) show(); else { setTimeout(go, 3e3); addEventListener('scroll', onScroll, { passive: true }); }
 if (ck) new MutationObserver(show).observe(ck, { attributes: true, attributeFilter: ['hidden'] });
 connect();
-// CTA «Спросить консультанта» в блоге (a[data-chat-open], href ?chat=kp — запасной путь с перезагрузкой): открыть чат без перехода
+// CTA «Спросить консультанта» в блоге (a[data-chat-open], href #chat — запасной путь, если чат ещё не загружен): открыть чат без перехода
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest?.('[data-chat-open]');
   if (!a || KP) return;

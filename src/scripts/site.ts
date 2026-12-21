@@ -66,7 +66,7 @@ try {
 try {
   const c = new URLSearchParams(location.search).get('chat');
   if (c === '1' || c === '0') c === '1' ? localStorage.setItem('chat-test', '1') : localStorage.removeItem('chat-test');
-  if (import.meta.env.PUBLIC_CHAT === '1' || localStorage.getItem('chat-test') === '1' || c === 'kp') import('./chat');
+  if (import.meta.env.PUBLIC_CHAT === '1' || localStorage.getItem('chat-test') === '1' || c === 'kp' || location.hash === '#chat') import('./chat');
 } catch {}
 
 // Kinescope: плеер грузится только у видимых видео
