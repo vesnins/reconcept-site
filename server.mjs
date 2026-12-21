@@ -124,6 +124,7 @@ const REDIRECTS = new Map([
   ...['primery-togo-kak-illustracii-delaut-sajty-zapominausimisa'].map((s) => [`/blog/${s}`, '/services/illustration']),
   ...['kak-zapustit-servis-i-pobedit'].map((s) => [`/blog/${s}`, '/blog/chto-takoe-sajt-servis']),
   ...['kak-myi-mozhem-sdelat-vam-sajt'].map((s) => [`/blog/${s}`, '/services/development']),
+  ...['zapustite-seo-dlya-svoej-b2b-kompanii-v-5-shagov'].map((s) => [`/blog/${s}`, '/blog/seo-dlya-proizvodstvennoj-b2b-kompanii']),
 ]);
 const redirectTo = (p) => REDIRECTS.get(p) ?? (p.startsWith('/tpost/') ? '/' : null);
 
