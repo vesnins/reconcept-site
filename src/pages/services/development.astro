@@ -5,8 +5,8 @@ import { SITE } from '../../lib/site';
 import { POSTS, ruDate, authorUrl } from '../../data/blog';
 
 const url = `${SITE.url}/services/development`;
-const title = 'Разработка Telegram-ботов и ботов MAX на заказ — Reconcept';
-const description = 'Разработка Telegram-ботов и ботов MAX, приложений, парсеров и интеграций для малого бизнеса. Цена от 30 000 ₽, срок от недели, код ваш.';
+const title = 'Разработка Telegram-ботов на заказ под ключ — цена от 30 000 ₽';
+const description = 'Заказать разработку Telegram-бота и бота MAX для бизнеса: заявки, запись, оплата, CRM. Бэкенд, админка и сервер под ключ. От 30 000 ₽, от 1 недели, код ваш.';
 
 const ar = '<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg>';
 const arL = '<svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg>';
@@ -14,6 +14,21 @@ const doc = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke=
 const bubble = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
 const cross = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
+// Типы ботов (SEO15): что бот делает вместо сотрудника
+const bots = [
+  ['Заявки', 'Бот для приёма заявок', 'Задаёт вопросы, отсеивает нецелевых и сразу присылает менеджеру готовую заявку.'],
+  ['Запись', 'Бот записи клиентов', 'Свободные окна, запись, перенос и напоминания. Меньше неявок и звонков администратору.'],
+  ['Продажи', 'Бот-магазин', 'Каталог, корзина и оплата прямо в мессенджере. Заказ сразу уходит в CRM или 1С.'],
+  ['Подписки', 'Платный доступ в канал', 'Оплата подписки, добавление и удаление участников закрытого канала без ручной работы.'],
+  ['Поддержка', 'Бот поддержки с ИИ', 'Отвечает на частые вопросы по вашей базе знаний, сложные передаёт человеку.'],
+  ['Уведомления', 'Бот уведомлений для команды', 'Заявки с сайта, оплаты и сбои — в рабочий чат за секунды.'],
+  ['Сотрудники', 'Бот для сотрудников', 'Отчёты, задачи, смены и согласования без отдельной программы.'],
+  ['Mini App', 'Mini App в Telegram', 'Приложение внутри мессенджера: витрина, личный кабинет, бронирование без установки.'],
+];
+const inc = [
+  ['Под ключ', 'Что входит в разработку', ['Разбор процесса и техзадание — бесплатно', 'Сценарии и тексты бота', 'Бэкенд: база данных, логика, логи ошибок и повторные попытки', 'Админка: заявки, рассылки и тексты без программиста', 'Интеграции: CRM, 1С, таблицы, оплата', 'Запуск на вашем сервере', 'Месяц бесплатных исправлений после запуска']],
+  ['Против конструктора', 'Почему не конструктор ботов', ['Нет абонплаты за подписчиков и сообщения', 'Логика под ваш процесс, а не под шаблон', 'Данные клиентов у вас, а не на чужом сервисе', 'Тот же бот можно запустить и в MAX', 'Код ваш: можно развивать дальше с любым разработчиком']],
+] as [string, string, string[]][];
 const dirs = [
   ['Telegram', 'Разработка Telegram-ботов', 'Заявки, запись, рассылки, оплата и личный кабинет в мессенджере.'],
   ['MAX', 'Боты для MAX', 'Новые боты и перенос готовых ботов из Telegram в MAX с учётом отличий API.'],
@@ -24,7 +39,7 @@ const dirs = [
   ['Сервер', 'Перенос с Tilda на сервер', 'Переезд с Tilda и других конструкторов на сервер в РФ. Пример — этот сайт.'],
   ['Ставка', '4000 ₽ в час', 'Доработки и поддержка. Новые проекты — по фиксированной цене.'],
 ];
-const cases = POSTS.slice(0, 4).map((p) => ({ href: `/blog/${p.slug}`, t: p.card ?? p.title, d: (p.seo?.d ?? '').replace(/\s*Разработка[^.]*на заказ[^.]*\.?\s*$/, ''), date: ruDate(p.date) }));
+const cases = ['menteora', 'esdnevnik', 'halo-oglasi-bot', 'ai-consultant'].map((s) => POSTS.find((p) => p.slug === s)!).map((p) => ({ href: `/blog/${p.slug}`, t: p.card ?? p.title, d: (p.seo?.d ?? '').replace(/\s*Разработка[^.]*на заказ[^.]*\.?\s*$/, ''), date: ruDate(p.date) }));
 const plans = [
   ['Простой Telegram-бот', '30 000', '1 неделя'],
   ['Бот с базой, оплатой, админкой', '80 000', '3 недели', 1],
@@ -41,6 +56,11 @@ const faq = [
   ['Нужно ли техзадание?', 'Нет. Составлю его сам после разбора.'],
   ['Работаете по договору?', 'Да, по договору с ИП, оплата по счёту.'],
   ['Что если бот перестанет работать?', 'Исправлю. Ошибки в моём коде — бесплатно в течение месяца после запуска, дальше 4000 ₽/ч.'],
+  ['Что такое бэкенд Telegram-бота и нужен ли он?', 'Бэкенд — серверная часть бота: база данных, логика, оплата, связь с CRM. Боту-меню хватает минимального сервера, боту с заявками, записью или оплатой нужен полноценный бэкенд. Делаю его вместе с ботом.'],
+  ['Чем бот на заказ лучше конструктора?', 'В конструкторе вы платите абонплату и упираетесь в шаблоны. Бот на заказ повторяет ваш процесс, данные клиентов хранятся у вас, а код можно развивать дальше.'],
+  ['Смогу ли я сам менять тексты и делать рассылки?', 'Да, если в боте есть админка: тексты, рассылки, заявки и оплаты — без программиста.'],
+  ['Можно ли подключить ИИ, чтобы бот отвечал клиентам?', 'Да. Бот отвечает по вашей базе знаний и передаёт сложные вопросы менеджеру.'],
+  ['Сколько стоит содержать бота?', 'Telegram Bot API бесплатный. Вы платите только за сервер и сторонние сервисы, если они нужны: ИИ, эквайринг, SMS.'],
   ['Зачем бот в MAX?', 'Часть клиентов уже там, а Telegram в РФ работает с перебоями. Один бот может работать в обоих мессенджерах.'],
 ];
 const contacts = [
@@ -60,7 +80,7 @@ const ld = [
   { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Reconcept — разработка', url, description,
     areaServed: { '@type': 'Country', name: 'Россия' }, sameAs: [SITE.telegram], email: SITE.email,
     founder: { '@type': 'Person', name: 'Сергей Веснин', url: `${SITE.url}${authorUrl}` },
-    priceRange: 'от 25 000 ₽', serviceType: ['Разработка Telegram-ботов', 'Разработка ботов MAX', 'Разработка мобильных приложений', 'Парсеры', 'Интеграции', 'Разработка сайтов'],
+    priceRange: 'от 25 000 ₽', serviceType: ['Разработка Telegram-ботов на заказ', 'Бэкенд для Telegram-ботов', 'Разработка ботов MAX', 'Разработка мобильных приложений', 'Парсеры', 'Интеграции', 'Разработка сайтов'],
     makesOffer: plans.map(([n, p]) => ({ '@type': 'Offer', name: n, priceSpecification: { '@type': 'PriceSpecification', minPrice: p.replace(/\s/g, ''), priceCurrency: 'RUB' } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Главная', '/'], ['Услуги', '/services'], ['Разработка', '/services/development']].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE.url}${u === '/' ? '/' : u}` })) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
@@ -84,9 +104,10 @@ const ld = [
       <section class="hero">
         <i class="cn cn--tl" aria-hidden="true"></i>
         <div class="hero-l"><div>
-          <h1 class="h1">Разработка Telegram-ботов и <em>автоматизация</em> бизнеса</h1>
-          <p class="hero-sub">Боты Telegram и MAX, приложения, парсеры и интеграции под ключ. Пишу код сам и общаюсь с вами напрямую.</p>
-          <a class="btn" href={SITE.telegram} target="_blank" rel="noopener" data-goal="click_telegram">Написать в Telegram <Fragment set:html={ar} /></a>
+          <h1 class="h1">Разработка Telegram-ботов, которые <em>продают и записывают</em> без менеджера</h1>
+          <p class="hero-sub">Бот принимает заявки, записывает клиентов, берёт оплату и передаёт заказ в CRM — круглосуточно. Делаю ботов Telegram и MAX под ключ: бэкенд, база, админка, сервер.</p>
+          <a class="btn" href={SITE.telegram} target="_blank" rel="noopener" data-goal="click_telegram">Обсудить бота в Telegram <Fragment set:html={ar} /></a>
+          <p class="hero-m">От 30 000 ₽, первая версия от недели. Разбор задачи — бесплатно.</p>
         </div></div>
         <div class="hero-r" aria-hidden="true">
           <i class="cn cn--br"></i>
@@ -114,8 +135,39 @@ const ld = [
           <i class="cn cn--br cn--d" aria-hidden="true"></i>
           <div class="two-rt"><span class="bd bd--l">Reconcept</span></div>
           <div class="two-rx">
-            <p>Разработка — часть веб-студии Reconcept. Среди клиентов — Эластур, E-Timing, KPMI.</p>
+            <p>Разработка — часть веб-студии Reconcept: делаем сайты, ботов и программы с 2010 года. Среди клиентов — Эластур, E-Timing, KPMI.</p>
             <p>Без менеджеров и испорченного телефона. Каждый проект разбираю в <a class="il" href={authorUrl}>блоге</a>: архитектура, ошибки, цифры.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <i class="cn cn--tl cn--d" aria-hidden="true"></i><i class="cn cn--br cn--d" aria-hidden="true"></i>
+        <span class="bd bd--w bd-abs">Боты под задачу</span>
+        <div class="sec-c">
+          <h2 class="h2 h2w fhw">Какие Telegram-боты <em>я разрабатываю для бизнеса</em></h2>
+          <p class="lede ld">Клиент пишет в 23:00, менеджер отвечает утром — а клиент уже купил у конкурента. Бот отвечает сразу, не устаёт и не теряет заявки.</p>
+          <div class="fg">
+            {fdiv.map(([c, p]) => <i class={`fd ${c}`} style={`--p:${p}`} aria-hidden="true"></i>)}
+            {fdot.map(([c, x, y]) => <i class={`fo ${c}`} style={`--x:${x};--y:${y}`} aria-hidden="true"></i>)}
+            {bots.map(([l, t, d]) => <div class="fc"><p class="lb lb--f"><Fragment set:html={ar} />{l}</p><h3 class="ct">{t}</h3><p class="cd">{d}</p></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <i class="cn cn--tl cn--d" aria-hidden="true"></i><i class="cn cn--br cn--d" aria-hidden="true"></i>
+        <span class="bd bd--w bd-abs">Бот и бэкенд</span>
+        <div class="sec-c">
+          <h2 class="h2 h2w">Не скрипт, а <em>рабочий инструмент</em></h2>
+          <p class="lede ld">Бот без базы, админки и контроля ошибок однажды молча перестаёт отвечать. Делаю бота вместе с бэкендом — так, чтобы он работал годами.</p>
+          <div class="sg sg--2">
+            {inc.map(([m, t, li], i) => <div class="card"><span class="card-s" aria-hidden="true"></span><div class="card-i">
+              <span class="lb"><Fragment set:html={ar} />{m}</span>
+              <span class="ic mo" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="ct">{t}</h3>
+              <ul class="ul">{li.map((x) => <li>{x}</li>)}</ul>
+            </div></div>)}
           </div>
         </div>
       </section>
@@ -160,24 +212,11 @@ const ld = [
         </div>
       </section>
 
-      <section class="sec">
-        <i class="cn cn--tl cn--d" aria-hidden="true"></i><i class="cn cn--br cn--d" aria-hidden="true"></i>
-        <span class="bd bd--w bd-abs">Направления</span>
-        <div class="sec-c">
-          <h2 class="h2 h2w fhw">Делаю то, что <em>экономит ваше время</em></h2>
-          <div class="fg">
-            {fdiv.map(([c, p]) => <i class={`fd ${c}`} style={`--p:${p}`} aria-hidden="true"></i>)}
-            {fdot.map(([c, x, y]) => <i class={`fo ${c}`} style={`--x:${x};--y:${y}`} aria-hidden="true"></i>)}
-            {dirs.map(([l, t, d]) => <div class="fc"><p class="lb lb--f"><Fragment set:html={ar} />{l}</p><h3 class="ct">{t}</h3><p class="cd">{d}</p></div>)}
-          </div>
-        </div>
-      </section>
-
       <section class="sec" id="cases">
         <i class="cn cn--tl cn--d" aria-hidden="true"></i><i class="cn cn--br cn--d" aria-hidden="true"></i>
         <span class="bd bd--w bd-abs">Кейсы</span>
         <div class="sec-c">
-          <h2 class="h2 h2w">Разбираю проекты <em>в блоге</em></h2>
+          <h2 class="h2 h2w">Боты, которые я сделал, — <em>с разбором в блоге</em></h2>
           <div class="sg">
             {cases.map((c, i) => <a class="card" href={c.href}><span class="card-s" aria-hidden="true"></span><span class="card-i">
               <span class="lb"><Fragment set:html={ar} />Кейс · {c.date}</span>
@@ -194,7 +233,7 @@ const ld = [
         <span class="bd bd--w bd-abs">Цены</span>
         <div class="sec-c">
           <h2 class="h2 h2w">Стоимость разработки <em>известна до начала работы</em></h2>
-          <p class="lede">Фиксированная стоимость после разбора задачи. Указаны минимальные цены.</p>
+          <p class="lede">Фиксированная стоимость после разбора задачи. Указаны минимальные цены. На цену влияет, хранит ли бот данные, принимает ли оплату, нужны ли админка и интеграции.</p>
           <div class="pgr">
             {plans.map(([n, p, s, top]) => <div class:list={['pl', { 'pl--top': top }]}>
               {top && <span class="plb">Чаще всего</span>}
@@ -205,6 +244,19 @@ const ld = [
               <a class="cta cta--p" href={SITE.telegram} target="_blank" rel="noopener" data-goal="click_telegram">Написать <Fragment set:html={arL} /></a>
               <p>Доработки и поддержка — 4000 ₽/ч.</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <i class="cn cn--tl cn--d" aria-hidden="true"></i><i class="cn cn--br cn--d" aria-hidden="true"></i>
+        <span class="bd bd--w bd-abs">Кроме ботов</span>
+        <div class="sec-c">
+          <h2 class="h2 h2w fhw">Делаю то, что <em>экономит ваше время</em></h2>
+          <div class="fg">
+            {fdiv.map(([c, p]) => <i class={`fd ${c}`} style={`--p:${p}`} aria-hidden="true"></i>)}
+            {fdot.map(([c, x, y]) => <i class={`fo ${c}`} style={`--x:${x};--y:${y}`} aria-hidden="true"></i>)}
+            {dirs.map(([l, t, d]) => <div class="fc"><p class="lb lb--f"><Fragment set:html={ar} />{l}</p><h3 class="ct">{t}</h3><p class="cd">{d}</p></div>)}
           </div>
         </div>
       </section>
