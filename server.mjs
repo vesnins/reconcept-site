@@ -74,7 +74,7 @@ const REDIRECTS = new Map([
   ['/services/sozdayom_bystrye_internet_magaziny', '/services/e-commerce-website-development'],
   ['/services/obespechivaem_kontent_marketing', '/blog/chto-takoe-kontent-marketing-ischerpyvayushee-rukovodstvo-po-kontent-marketingu'],
   ['/portfolio/dizayn-veloformy-Tur-de-Kamyshin-24', '/services/brand-identity-design'],
-  ['/services/website-management', '/services'], ['/services2', '/services'], ['/sitemap-index.xml', '/sitemap.xml'], ['/sitemap-0.xml', '/sitemap.xml'],
+  ['/services2', '/services'], ['/sitemap-index.xml', '/sitemap.xml'], ['/sitemap-0.xml', '/sitemap.xml'],
   ...['/portfolio', '/azalia-illustrator', '/video', '/alias'].map((p) => [p, '/']),
   ...['website-development-elastur', 'website-development-sport-innovaciya', 'online-platform-development-etiming', 'website-design-development-enli', 'website-development-prinnnt', 'landing-page-development-shomburg', 'landing-page-development-qruto', 'landing-page-development-agava', 'e-commerce-website-development-artur-valiahmetov'].map((s) => [`/portfolio/${s}`, '/']),
   // SEO3 №18: молодой сайт и бюджет SEO → статья о сроках SEO (утверждено 14.12.2026)
