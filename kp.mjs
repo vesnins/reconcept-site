@@ -14,6 +14,8 @@ import { SERVICES, TYPES, INDUSTRIES, SCALE, GOODS, FEATURES, FILL, BRAND, REGIO
 /* ---------- НАСТРОЙКИ (правятся здесь) ---------- */
 const HOUR = 4000, PAGE = 12500, CONTENT = 4000, TYPICAL = 1600, RISK = 1.17, NOSTYLE = 1.2;
 const BASE = { landing: 90000, corp: 120000, shop: 120000 }, INCL = 6; // страниц в базе
+// Свой код, сайт и магазин: смета от 550 000 ₽ вместе с текстами и риском. Это нижняя граница, а не множитель: крупные сметы, где коэффициенты уже дают больше, не растут
+const OWN_MIN = 446100;
 const GROUP = { beauty: 0, cafe: 0, private: 0, fitness: 0, repair: 0, photo: 0, ecom: 1, wholesale: 1, b2b: 1, realty: 1, edu: 1, travel: 1, auto: 1, factory: 2, medical: 2, finance: 2, developer: 2, logistics: 2 };
 const K_IND = [1, 1.3, 2], NORM = [6, 10, 15];
 const K_SC = [1, 1.25, 1.6, 2, 2.5], ADD = [0, 2, 5, 10, 15];
@@ -148,7 +150,9 @@ function calcSite(a, e, off = []) {
     else pages = NORM[g] + ADD[sc];
   }
   const L = [];
-  const base = (BASE[a.type] + (a.type === 'landing' ? 0 : Math.max(0, pages - INCL) * PAGE)) * (own ? 2 : 1) * K_IND[g] * K_SC[sc];
+  const extra = a.type === 'landing' ? 0 : Math.max(0, pages - INCL) * PAGE;
+  let base = (BASE[a.type] + extra) * (own ? 2 : 1) * K_IND[g] * K_SC[sc];
+  if (own && a.type !== 'landing' && e.v === 2) base = Math.max(base, OWN_MIN + extra * 2 + Math.max(0, INCL - pages) * CONTENT); // e.v нет — КП выдано до 22.12.2026, цена прежняя
   L.push([`Дизайн и разработка: ${label(TYPES, a.type).toLowerCase()} ${own ? 'на своём коде' : 'на Tilda'}${a.type === 'landing' ? '' : `, ${pages} стр.`}`, base]);
   L.push([a.type === 'landing' ? 'Тексты и наполнение' : `Тексты и наполнение, ${pages} стр.`, pages * CONTENT]);
   if (typical) L.push(typical > AUTO ? [`Автоматический перенос ${typical} однотипных страниц`, MIGRATE_H * HOUR] : [`Перенос ${typical} однотипных страниц`, typical * TYPICAL]);
@@ -172,6 +176,7 @@ function finish(id, renew) {
   const r = q.byId.get(id);
   if (!r) return;
   const a = parse(r.a), e = parse(r.e);
+  if (renew || !r.until) e.v = 2; // версия цен
   if (r.svc === 'site') {
     if (a.ind === 'other' && !e.group) e.group = { g: 1, flag: 'ИИ не ответил' };
     if (a.wish && !e.wish) e.wish = { ok: false, flag: 'ИИ не ответил' };

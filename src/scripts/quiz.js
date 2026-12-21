@@ -10,7 +10,7 @@
     TPL_PAGE: 1600,    // типовая страница
     MULTI_BASE: 120000,
     ASTRO_K: 2,
-    ASTRO_MIN: 120000,
+    ASTRO_MIN: 550000, // сайт и магазин на своём коде, до 6 страниц
     SOFT_LIMIT: 60,    // часов: граница модуль/Astro
     TILDA_K: 0.5,      // доля часов на штатные функции Тильды (настройка, подключение)
     LINKS: {
@@ -183,6 +183,12 @@
     return CFG.MULTI_BASE * (r / 5000) + Math.max(0, ind - 6) * r * 2.5 + tpl * CFG.TPL_PAGE;
   }
 
+  // свой код: лендинг ×2, сайт и магазин — не ниже ASTRO_MIN + 25 000 за страницу сверх 6
+  function baseAstro(sp, r, pages) {
+    var b = baseTilda(sp, r, pages) * CFG.ASTRO_K;
+    return sp.kind === 'landing' ? b : Math.max(b, CFG.ASTRO_MIN + Math.max(0, Math.min(pages, 20) - 6) * 25000);
+  }
+
   function calc() {
     var sp = scope(), r = rate(), f = feats(), p = platform(f);
 
@@ -192,9 +198,7 @@
     }
 
     function total(pages, h) {
-      var b = baseTilda(sp, r, pages);
-      if (p === 'astro') b = Math.max(b * CFG.ASTRO_K, CFG.ASTRO_MIN);
-      return b + h * CFG.HOUR;
+      return (p === 'astro' ? baseAstro : baseTilda)(sp, r, pages) + h * CFG.HOUR;
     }
     var lo = total(sp.n[0], hours(0));
     var hi = total(sp.n[1], hours(1));
@@ -202,8 +206,8 @@
     // альтернатива на Astro для сравнения
     var altLo = 0, altHi = 0;
     if (p !== 'astro') {
-      altLo = (Math.max(baseTilda(sp, r, sp.n[0]) * CFG.ASTRO_K, CFG.ASTRO_MIN) + f.h[0] * CFG.HOUR);
-      altHi = (Math.max(baseTilda(sp, r, sp.n[1]) * CFG.ASTRO_K, CFG.ASTRO_MIN) + f.h[1] * CFG.HOUR);
+      altLo = baseAstro(sp, r, sp.n[0]) + f.h[0] * CFG.HOUR;
+      altHi = baseAstro(sp, r, sp.n[1]) + f.h[1] * CFG.HOUR;
     }
 
     if (sp.unsure) { hi *= 1.2; altHi *= 1.2; }
