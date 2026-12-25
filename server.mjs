@@ -87,7 +87,7 @@ const REDIRECTS = new Map([
   // SEO3 №9: редизайн и перенос сайта → статья о редизайне корпоративного сайта (утверждено 16.12.2026)
   ...['redizajn-sajta-instrukciya-kak-uluchshit-sajt-a-ne-polomat-ego', 'kak-ponyat-chto-sajt-pora-peredelat', 'peredelyivat-sajt-chto-opyat', 'uznajte-kak-ispolzovat-redizajn-sajta-na-sto-procentov', 'procitajte-eti-3-korotkih-soveta-esli-zadumali-obnovit-sajt', 'kak-perenesti-sajt-bez-userba-dla-seo', 'kak-napisat-brif-na-dizajn-redizajn', 'uznajte-kak-dizajn-sajta-vliyaet-na-seo'].map((s) => [`/blog/${s}`, '/blog/tri-vida-redizajna-sajta']),
   // SEO3 №19: выбор CMS → на чём делать магазин (утверждено 16.12.2026)
-  ...['kak-vyibrat-dvizhok-cms-dlya-sajta', '58-kak-zakazchiki-vybirayut-cms-dlya-sajta'].map((s) => [`/blog/${s}`, '/blog/na-chyom-delat-internet-magazin']),
+  ...['kak-vyibrat-dvizhok-cms-dlya-sajta', '58-kak-zakazchiki-vybirayut-cms-dlya-sajta', '8-lucsih-cms-kak-s-etim-delom-na-zapade'].map((s) => [`/blog/${s}`, '/blog/na-chyom-delat-internet-magazin']),
   // SEO3 №10: доверие, социальные доказательства → статья о доверии к сайту (утверждено 16.12.2026)
   ...['9-sposobov-dlya-novogo-internet-magazina-zavoevat-doverie-pokupatelej-poka-u-vas-eshyo-nikto-nichego-ne-kupil', 'socialnye-dokazatelstva-v-internet-magazine', 'kak-prodayut-socialnye-dokazatelstva-otkroveniya-internet-marketologa', 'podborka-luchshih-primerov-socialnyh-dokazatelstv-dlya-vashego-sajta'].map((s) => [`/blog/${s}`, '/blog/zavoevat_doverie_i_uvelichit_prodazhi_metod_kotoryj_ne_ispolzuyut_90_vashikh_konkurentov']),
   // SEO3 №11: сайты 5-го поколения, сайт для лидогенерации → статья о сайте для лидогенерации (утверждено 16.12.2026)
