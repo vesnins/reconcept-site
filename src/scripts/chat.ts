@@ -7,7 +7,7 @@ const p = location.pathname;
 const KP = document.getElementById('kp')?.dataset.sid || ''; // страница КП: общий чат этого КП
 // Подсказки: [текст, вид]. Вид: 1 — робот попросит описать задачу, 2 — робот отвечает по сути, строка — ссылка
 type Chip = [string, 1 | 2 | 3 | string];
-const soft = /^\/services\/(development|custom-software|seo-volgograd|website-management)/.test(p); // программы, боты, SEO, ведение: КП не считается
+const soft = /^\/services\/(development|custom-software|seo-volgograd|website-management|brand-identity-design|illustration|sportswear-and-event-merch-design)/.test(p); // программы, боты, SEO, ведение, дизайн: КП не считается
 const KPL: Chip = ['Получить КП за 2 минуты', '/kp/new'], CALC: Chip[] = [['Посчитать в чате', 3], ['Заполнить анкету', '/kp/new']];
 const CHIPS: Chip[] = KP ? [['Вопрос по смете', 1], ['Когда можно начать?', 1]]
   : p.startsWith('/services/paid-search') ? [['Сколько стоит реклама в Яндексе?', 1], ['Нужен анализ рекламы в Яндексе', 1], KPL]
@@ -15,6 +15,9 @@ const CHIPS: Chip[] = KP ? [['Вопрос по смете', 1], ['Когда м
   : p.startsWith('/services/custom-software') ? [['У меня идея, хочу знать цену', 1], ['Обсудить автоматизацию', 1]]
   : p.startsWith('/services/seo-volgograd') ? [['Сколько стоит SEO в месяц?', 2], ['Нужна бесплатная проверка сайта', 2]]
   : p.startsWith('/services/website-management') ? [['Сколько стоит ведение сайта?', 2], ['Нужна бесплатная проверка сайта', 2]]
+  : p.startsWith('/services/brand-identity-design') ? [['Нужен логотип', 1], ['Нужен фирменный стиль', 1]]
+  : p.startsWith('/services/illustration') ? [['Нужны иллюстрации для сайта', 1], ['Нужны иллюстрации для упаковки', 1]]
+  : p.startsWith('/services/sportswear') ? [['Нужен дизайн спортивной формы', 1], ['Нужен дизайн для мероприятия', 1]]
   : p === '/kp/new' ? [['Помогите выбрать ответ', 2], ['Посчитать в чате', 3]]
   : [['Обсудить создание сайта', 1], ['Реклама в Яндексе', 1], ['Разработать бота', 1], ['Обсудить автоматизацию', 1], KPL];
 const HI = 'Здравствуйте! Я Сергей, обычно отвечаю в течение минуты-двух. Чем могу помочь?';
