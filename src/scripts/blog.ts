@@ -31,20 +31,29 @@ function mount() {
   [order[(i + 1) % order.length], order[(i - 1 + order.length) % order.length]].forEach((n) => load(n).catch(() => {}));
 }
 
-async function show(s: string, mode: 'push' | 'replace' | 'none') {
+// История: статья, открытая из статьи, — отдельный шаг, «Назад» возвращает в предыдущую на то же место.
+// blog — сколько статей открыто после входа, f — вход был из ленты, y — прокрутка статьи.
+type St = { blog?: number; f?: number; y?: number } | null;
+const st = () => history.state as St;
+async function show(s: string, mode: 'push' | 'replace' | 'none', y = 0) {
   let doc: Document;
   try { doc = await load(s); } catch { location.href = url(s); return; }
   const post = doc.getElementById('post');
   if (!post) { location.href = url(s); return; }
+  if (mode === 'none' && location.pathname !== url(s)) return; // пока грузилось, ушли дальше
+  const feed = ov.hidden, top = sc.scrollTop;
   const swap = () => {
     sc.replaceChildren(document.importNode(post, true));
-    ov.hidden = false; sc.scrollTop = 0; document.title = doc.title;
+    ov.hidden = false; document.title = doc.title;
     sc.querySelector<HTMLElement>('.bp__x')?.focus({ preventScroll: true });
-    mount();
+    mount(); sc.scrollTop = y;
   };
   const d = document as Document & { startViewTransition?: (f: () => void) => unknown };
   if (ov.hidden && d.startViewTransition) d.startViewTransition(swap); else swap();
-  if (mode === 'push') history.pushState({ blog: 1 }, '', url(s));
+  if (mode === 'push') {
+    if (!feed) history.replaceState({ ...st(), y: top }, '');
+    history.pushState(feed ? { blog: 1, f: 1 } : { blog: (st()?.blog || 0) + 1, f: st()?.f }, '', url(s));
+  }
   if (mode === 'replace') history.replaceState(history.state, '', url(s));
   track(doc.title);
 }
@@ -56,7 +65,9 @@ const fromSite = (() => {
   catch { return false; }
 })();
 function close() {
-  if (history.state?.blog || fromSite) history.back();
+  const n = st()?.blog || 0;
+  if (st()?.f) history.go(-n); // в ленту
+  else if (fromSite) history.go(-n - 1);
   else { history.replaceState(null, '', '/blog'); hide(); }
 }
 function step(dir: 1 | -1) {
@@ -66,13 +77,13 @@ function step(dir: 1 | -1) {
 
 addEventListener('popstate', () => {
   const m = location.pathname.match(/^\/blog\/([^/]+)$/);
-  if (m) show(m[1], 'none'); else hide();
+  if (!m) hide(); else if (ov.hidden || cur() !== m[1]) show(m[1], 'none', st()?.y);
 });
 document.addEventListener('click', (e) => {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const t = e.target as HTMLElement;
   const a = t.closest<HTMLAnchorElement>('a.bc[data-s]');
-  if (a) { e.preventDefault(); show(a.dataset.s!, ov.hidden ? 'push' : 'replace'); return; }
+  if (a) { e.preventDefault(); if (ov.hidden || cur() !== a.dataset.s) show(a.dataset.s!, 'push'); return; }
   if (t.closest('.bp__x')) { e.preventDefault(); close(); }
 });
 document.addEventListener('pointerover', (e) => {
