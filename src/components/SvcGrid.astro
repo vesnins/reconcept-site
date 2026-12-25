@@ -1,0 +1,33 @@
+---
+// Сетка карточек услуг: /services и 404
+import type { Card } from '../data/services';
+interface Props { cards: Card[] }
+const { cards } = Astro.props;
+---
+<div class="svc-grid">
+  {cards.map((c) => {
+    const Tag = c.href ? 'a' : 'div';
+    return <Tag class="svc-card" href={c.href} target={c.blank ? '_blank' : undefined}>
+      <div class="svc-card__body">
+        <h3 class="svc-card__t">{c.t}</h3>
+        <p class="svc-card__d">{c.d}</p>
+        {c.p && <p class="svc-card__p">{c.p}</p>}
+      </div>
+      {c.href && <span class="svc-card__btn" aria-hidden="true"></span>}
+    </Tag>;
+  })}
+</div>
+<style is:global>
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:90px 20px 0}
+.svc-card{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:20px;min-height:315px;padding:40px 40px 20px;background:#fff}
+.svc-card__body{display:flex;flex-direction:column;gap:20px}
+.svc-card__t{color:#000;font-size:30px;line-height:1.4;font-weight:400}
+.svc-card__d,.svc-card__p{color:#000;font-size:16px;line-height:1.8}
+.svc-card__p{color:var(--gray)}
+.svc-card__btn{display:flex;padding:15px 20px 15px 15px;border:1px solid var(--line);border-radius:50px;color:#000;transition:border-color .2s ease-in-out,color .2s ease-in-out}
+.svc-card__btn::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat}
+.svc-card__btn:hover{border-color:var(--accent-hover);color:#5b4c7e}
+@media (min-width:2500px){.svc-card{min-height:330px}.svc-grid:last-of-type .svc-card{min-height:342px}}
+@media (max-width:1679px){.svc-card{min-height:341px;padding:40px 20px 20px}}
+@media (max-width:1199px){.svc-grid{grid-template-columns:1fr}.svc-card{min-height:0}}
+</style>

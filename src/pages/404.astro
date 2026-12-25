@@ -1,6 +1,25 @@
 ---
+// Отдаётся и для удалённых статей (410), и для несуществующих адресов (404)
 import Base from '../layouts/Base.astro';
 import PostsBlock from '../components/PostsBlock.astro';
+import SvcGrid from '../components/SvcGrid.astro';
 import { pinned } from '../data/blog';
+import { byHref } from '../data/services';
+const cards = byHref('business-website-development', 'e-commerce-website-development', 'landing-page-development', 'development', 'custom-software', 'paid-search');
 ---
-<Base title="Страница не найдена — Reconcept" noindex><div class="container"><h1>404</h1><p><a href="/">На главную</a></p></div><PostsBlock posts={pinned(3)} h="Почитайте блог" /></Base>
+<Base title="Страница не найдена — Reconcept" description="" noindex>
+  <section class="nf">
+    <h1 class="nf__h">Такой страницы нет</h1>
+    <p class="nf__p">Напишите в чат, что искали или какая задача у бизнеса: подскажем решение и цену. Ниже — услуги, которые приводят клиентов.</p>
+    <div class="nf__b"><a class="pill" href="#chat" data-chat-open data-goal="404_chat">написать в чат<i aria-hidden="true"></i></a><a class="pill" href="/">на главную<i aria-hidden="true"></i></a></div>
+  </section>
+  <SvcGrid cards={cards} />
+  <PostsBlock posts={pinned(3)} h="Почитайте блог" />
+</Base>
+<style>
+.nf{display:flex;flex-direction:column;align-items:flex-start;gap:40px;padding:120px 20px 0}
+.nf__h{color:#000;font-size:50px;line-height:1.4;font-weight:400}
+.nf__p{max-width:760px;color:#000;font-size:16px;line-height:1.8}
+.nf__b{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:479px){.nf__h{font-size:30px}}
+</style>
