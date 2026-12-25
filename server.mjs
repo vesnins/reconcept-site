@@ -75,7 +75,7 @@ const REDIRECTS = new Map([
   ['/services/sozdayom_bystrye_internet_magaziny', '/services/e-commerce-website-development'],
   ['/services/obespechivaem_kontent_marketing', '/blog/chto-takoe-kontent-marketing-ischerpyvayushee-rukovodstvo-po-kontent-marketingu'],
   ['/portfolio/dizayn-veloformy-Tur-de-Kamyshin-24', '/services/brand-identity-design'],
-  ['/services2', '/services'], ['/sitemap-index.xml', '/sitemap.xml'], ['/sitemap-0.xml', '/sitemap.xml'],
+  ['/kp', '/kp/new'], ['/services2', '/services'], ['/sitemap-index.xml', '/sitemap.xml'], ['/sitemap-0.xml', '/sitemap.xml'],
   ...['/portfolio', '/azalia-illustrator', '/video', '/alias'].map((p) => [p, '/']),
   ...['website-development-elastur', 'website-development-sport-innovaciya', 'online-platform-development-etiming', 'website-design-development-enli', 'website-development-prinnnt', 'landing-page-development-shomburg', 'landing-page-development-qruto', 'landing-page-development-agava', 'e-commerce-website-development-artur-valiahmetov'].map((s) => [`/portfolio/${s}`, '/']),
   // SEO3 №18: молодой сайт и бюджет SEO → статья о сроках SEO (утверждено 14.12.2026)
@@ -186,13 +186,14 @@ http.createServer(async (req, res) => {
     if (host.startsWith('www.')) { res.writeHead(301, { Location: `${SITE}${url.pathname}${url.search}` }); return res.end(); }
     if (url.pathname.startsWith('/api/chat/')) return await chat(req, res, url);
     if (url.pathname.startsWith('/api/kp/') || /^\/kp\/[\w-]{32}$/.test(url.pathname)) return await kp(req, res, url, { SECURITY, ROOT, notFound });
-        if (url.pathname.endsWith('.html')) { res.writeHead(301, { Location: url.pathname.replace(/(index)?\.html$/, '') || '/' }); return res.end(); }
+    // Метки (utm, yclid) при всех редиректах сохраняются: + url.search
+    if (url.pathname.endsWith('.html')) { res.writeHead(301, { Location: (url.pathname.replace(/(index)?\.html$/, '') || '/') + url.search }); return res.end(); }
     if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
       res.writeHead(301, { Location: url.pathname.replace(/\/+$/, '') + url.search }); return res.end();
     }
-    if (url.pathname === '/index' || url.pathname === '/index.html') { res.writeHead(301, { Location: '/' }); return res.end(); }
+    if (url.pathname === '/index') { res.writeHead(301, { Location: '/' + url.search }); return res.end(); }
     const to = redirectTo(url.pathname);
-    if (to) { res.writeHead(301, { Location: to }); return res.end(); }
+    if (to) { res.writeHead(301, { Location: to + url.search }); return res.end(); }
     if (url.pathname === '/kp/chat') { url.searchParams.set('chat', 'kp'); res.writeHead(302, { Location: '/' + url.search }); return res.end(); } // короткая ссылка на чат с КП (реклама)
     if (await serveStatic(req, res, url)) return;
     return notFound(res, GONE.has(url.pathname) ? 410 : 404);

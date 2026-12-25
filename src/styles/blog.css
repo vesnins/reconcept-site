@@ -1,9 +1,9 @@
 /* Блог (К13): монохром, линии 0.5px (box-shadow: border Chrome округляет до 1px), прямые углы. Размеры ленты — доли макета 1116 (--u). */
 @import "./blog-ill.css";
 /* Страницы блога: свои цвета для шапки, подвала, cookie (файл подключается только в блоге) */
-:root{--dark:#4f483e;--gray:#8a7d6b;--bg:#ece4d9;--line:#8a7d6b}
+:root{--dark:#4f483e;--gray:#6e6456;--bg:#ece4d9;--line:#8a7d6b}
 .hdr__logo,.hdr__nav a:hover,.ftr__mail,.ftr__info{color:var(--dark)}
-.bl,.ov,.au{--hl:.5px;--ink:#4f483e;--mute:#8a7d6b;--card:#fffbf5;--mono:"Departure Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color:var(--ink)}
+.bl,.ov,.au{--hl:.5px;--ink:#4f483e;--mute:#6e6456;--card:#fffbf5;--mono:"Departure Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color:var(--ink)}
 .bl,.au-w{padding-inline:var(--gutter)}
 .bl__feed{max-width:1116px;margin:0 auto;padding-block:60px 140px;display:flex;flex-direction:column;container-type:inline-size}
 .bl__row{--u:calc(100cqw / 1116);display:flex;column-gap:calc(100 * var(--u));align-items:flex-start}
