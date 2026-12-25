@@ -25,4 +25,11 @@ const nav = [['мы', '/contacts'], ['делаем', '/services'], ['сайты'
   .hdr__nav{flex:1;gap:10px;justify-content:center;height:auto}
   .hdr__nav a{font-size:14px}
 }
+/* узкие телефоны: иначе «CO» уходит за край */
+@media (max-width:374px){
+  .hdr,.hdr__nav{gap:6px}
+  .hdr__logo{font-size:40px}
+  .hdr__nav a{gap:2px;font-size:13px}
+  .hdr__nav i{width:16px;height:16px}
+}
 </style>

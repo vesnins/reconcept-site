@@ -281,7 +281,7 @@ document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
   .sh__h{max-width:none}
   .sh__btn{margin-top:10px}
   .ps{--W:960px;--gl:365px;--tl:53px}
-  .ps__in{grid-template-columns:var(--gl) 607px}
+  .ps__in{grid-template-columns:var(--gl) min(607px,100vw - var(--gl) - 20px)}
   .ps__i{display:flex;flex-direction:column;gap:21px}
   .ps__n{font-size:30px}
   .ps__c{gap:5px}
@@ -297,11 +297,12 @@ document.querySelectorAll<HTMLElement>('.rv').forEach((s) => {
   .sc,.sf__list{flex-direction:column;gap:20px}
   .sf__list>li{width:auto}
   .pc{flex-direction:column;gap:30px}
+  .pc>*{max-width:100%}
   .pc__c{padding:30px 20px}
   .pc__p b{font-size:44px}
   .pc__i{padding:30px 20px 20px}
-  .pc__btn{display:flex}
-  .pc__i ul{grid-template-columns:1fr}
+  .pc__btn{display:flex;padding-inline:16px;white-space:normal;text-align:center}
+  .pc__i ul{grid-template-columns:minmax(0,1fr)}
   .pt{gap:30px}
   .pt__g{flex-direction:column}
   .pt__l{flex-direction:row;flex-wrap:wrap;gap:8px}

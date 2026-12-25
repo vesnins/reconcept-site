@@ -48,3 +48,4 @@
   .pp--inline{padding:16px}
   .pp--inline .pp__ttl{font-size:18px}
 }
+@media (max-width:374px){.pb__head{flex-wrap:wrap;gap:10px 20px}}

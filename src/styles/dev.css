@@ -322,3 +322,8 @@ h2.bd{margin:0}
 [data-chat]:not([data-on="1"]) :is(.msg,.ln){animation-play-state:paused}
 .ph{align-self:flex-start;width:100%;max-width:420px}
 .ph img{position:relative;z-index:10;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;background:#fff;border:1px solid #fff}
+/* узкие телефоны: шапка и первый экран не шире экрана */
+.hero,.two{grid-template-columns:minmax(0,1fr)}
+@media(min-width:768px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:374px){.hd-mid,.hd-a{padding:0 8px}.hd-bar{font-size:12px}.h1{font-size:36px}.hero-l{padding-inline:20px}}
