@@ -192,11 +192,16 @@ const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scr
 ta.oninput = grow;
 ta.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !mobile.matches) { e.preventDefault(); form.requestSubmit(); } };
 
-// Появление: после cookie-плашки; через 3 с или после 30 % прокрутки (если диалог уже был — сразу).
+// Появление: через 3 с или после 30 % прокрутки (если диалог уже был — сразу).
+// Пока видна cookie-плашка, кнопка и приглашение стоят над ней (--ck), открытое окно — поверх неё (chat.css).
 const ck = document.getElementById('cookie');
+if (ck) {
+  const lift = () => document.documentElement.style.setProperty('--ck', ck.hidden ? '0px' : `${Math.max(0, Math.round(innerHeight - ck.getBoundingClientRect().top - 8))}px`);
+  lift(); new ResizeObserver(lift).observe(ck);
+}
 let ready = !!s.sid, shown = false;
 function show() {
-  if (shown || !ready || (ck && !ck.hidden)) return;
+  if (shown || !ready) return;
   shown = true; root.classList.add('cw--in');
 }
 
@@ -249,7 +254,6 @@ if ((q0 === 'kp' || hc) && !KP) {
   ss('chat-tip', '1'); ready = shown = true; root.classList.add('cw--in');
   const t = hc ? 'cta' : 'link';
   if (!s.sid) { via = t; if (!soft) greet(HI_CALC, CALC); }
-  if (ck && !ck.hidden) box.style.zIndex = '101'; // поверх cookie-плашки
   ev(`tip:${t}`); ev(`tipo:${t}`); if (!hc) window.goal?.('chat_link');
   toggle(true);
 }
@@ -261,7 +265,6 @@ if (!KP && !s.sid && !ss('chat-tip')) {
 const go = () => { ready = true; show(); removeEventListener('scroll', onScroll); };
 const onScroll = () => { if (scrollY > (document.documentElement.scrollHeight - innerHeight) * 0.3) go(); };
 if (ready) show(); else { setTimeout(go, 3e3); addEventListener('scroll', onScroll, { passive: true }); }
-if (ck) new MutationObserver(show).observe(ck, { attributes: true, attributeFilter: ['hidden'] });
 connect();
 // CTA «Спросить консультанта» в блоге (a[data-chat-open], href #chat — запасной путь, если чат ещё не загружен): открыть чат без перехода
 document.addEventListener('click', (e) => {
