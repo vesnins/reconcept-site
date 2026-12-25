@@ -2,6 +2,7 @@
 import http from 'node:http';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
+import { pipeline } from 'node:stream';
 import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chat } from './chat.mjs';
@@ -132,6 +133,9 @@ async function file(p) {
   try { const s = await stat(p); return s.isFile() ? s : null; } catch { return null; }
 }
 
+// Отдача файла: при обрыве загрузки файл закрывается, ошибка чтения не роняет сервер
+const sendFile = (p, res) => pipeline(createReadStream(p), res, () => {});
+
 async function serveStatic(req, res, url) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return false;
   let path;
@@ -162,7 +166,7 @@ async function serveStatic(req, res, url) {
     headers['Content-Length'] = size;
     res.writeHead(200, headers);
     if (req.method === 'HEAD') return res.end(), true;
-    createReadStream(send).pipe(res);
+    sendFile(send, res);
     return true;
   }
   return false;
@@ -171,7 +175,7 @@ async function serveStatic(req, res, url) {
 async function notFound(res, code = 404) {
   const p = join(ROOT, '404.html');
   res.writeHead(code, { ...SECURITY, 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-store', ...(code === 410 && { 'X-Robots-Tag': 'noindex' }) });
-  if (await file(p)) createReadStream(p).pipe(res); else res.end('Not found');
+  if (await file(p)) sendFile(p, res); else res.end('Not found');
 }
 
 http.createServer(async (req, res) => {
